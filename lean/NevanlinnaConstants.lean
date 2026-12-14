@@ -5,7 +5,7 @@
   "Exact Sharp Constants for Wiener Power Sums under Uniform Resolvent Bounds
    on Hilbert and Banach Spaces" (Lluis Eriksson, 2026).
 
-  Zero Mathlib, zero sorry, zero admit, zero native_decide, axioms <= {propext, Quot.sound}.
+  Pure Init-only constructive proofs, no Mathlib, axioms <= {propext, Quot.sound}.
 -/
 
 namespace NevanlinnaConstants
