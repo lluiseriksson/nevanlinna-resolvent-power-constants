@@ -1,0 +1,12 @@
+name = "NevanlinnaConstants"
+version = "0.1.0"
+defaultTargets = ["NevanlinnaConstants", "AuditAxioms"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "NevanlinnaConstants"
+
+[[lean_lib]]
+name = "AuditAxioms"

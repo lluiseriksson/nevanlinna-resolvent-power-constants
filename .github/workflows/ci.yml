@@ -1,0 +1,55 @@
+name: Verify All Layers
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip mpmath numpy pytest
+      - name: Run zero-float exact-Q verifier
+        run: python verify/verify_zero_float.py
+      - name: Run 50-digit mpmath verification
+        run: python verify/hp_check.py
+      - name: Run pytest with warnings as errors
+        run: PYTHONPATH=. pytest -W error -v
+
+  lean-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build Lean 4.36.0 Init-only formalization and audit axioms
+        working-directory: lean
+        run: |
+          lake build
+          lake env lean -DwarningAsError=true AuditAxioms.lean | tee axioms.out
+          python3 - << 'EOF'
+          import pathlib, re
+          src = pathlib.Path("NevanlinnaConstants.lean").read_text(encoding="utf-8")
+          for tok in ("sorry", "admit", "native_decide", "axiom "):
+              assert re.search(r"\b" + re.escape(tok.strip()) + r"\b", src) is None, f"Forbidden token: {tok}"
+          out = pathlib.Path("axioms.out").read_text(encoding="utf-8")
+          lines = [l.strip() for l in out.splitlines() if "NevanlinnaConstants." in l]
+          assert len(lines) == 27, f"Expected 27 audited theorems, got {len(lines)}"
+          allowed = {"propext", "Quot.sound"}
+          for l in lines:
+              if "does not depend on any axioms" in l:
+                  continue
+              m = re.search(r"depends on axioms: \[(.*)\]", l)
+              assert m, f"Unexpected axiom line: {l}"
+              axs = {a.strip() for a in m.group(1).split(",") if a.strip()}
+              assert axs.issubset(allowed), f"Disallowed axioms in {l}: {axs}"
+          print(f"LEAN_AXIOM_AUDIT_PASS: {len(lines)} theorems verified <= {sorted(allowed)}")
+          EOF
