@@ -252,7 +252,7 @@ Fix a unit vector $x \in \Hilb$ and an integer $k \ge 1$. Define the real sequen
 \alpha_k \left(1 + \dfrac{1}{M}\right)^{-(j - k)}, & j \ge k + 1.
 \end{cases}
 \end{equation}
-Since $\operatorname{spr}(T) < 1$ by Lemma~\ref{lem:prelim}(b) and $\alpha_j$ decays geometrically as $j \to \infty$, we have $\sum_{j=0}^{\infty} \abs{\alpha_j} \norm{T^j x} < \infty$. Therefore the $\Hilb$-valued Fourier series
+Because $\operatorname{spr}(T) < 1$ (by Lemma~\ref{lem:prelim}(b)) and $\alpha_j$ decays geometrically as $j \to \infty$, we have $\sum_{j=0}^{\infty} \abs{\alpha_j} \norm{T^j x} < \infty$. Therefore the $\Hilb$-valued Fourier series
 \[
 v(\theta) := \sum_{j=0}^{\infty} \alpha_j e^{-i j \theta} T^j x
 \]
@@ -604,11 +604,11 @@ For every $k \ge 1$ and $m \ge 1$, the map $M \mapsto \tau_{k, m}(M) = M^m / \bi
 \frac{G(M)}{M(M - 1)} \le \frac{G(u)}{\ell(\ell - 1)}.
 \end{equation}
 Furthermore, for any integer cutoff $K \ge 1$ and any integer $m_{\mathrm{tail}} \ge 3$, bounding each term $g_k(u)$ for $k \ge K + 1$ by $\tau_{k, m_{\mathrm{tail}}}(u)$ and applying Lemma~\ref{lem:telescoping} \eqref{eq:telescoping-tail} yields the exact rational upper bound
-\begin{equation}\label{eq:G-upper-Q}
-G(u) \le G_{\mathrm{upper}}(u; K, m_{\mathrm{tail}})
-:= \sum_{k=1}^{K} \min\!\big(\tau_{k, m_k}(u),\, \tau_{k, \max(1, m_k - 1)}(u)\big)
+\begin{align}\label{eq:G-upper-Q}
+G(u) &\le G_{\mathrm{upper}}(u; K, m_{\mathrm{tail}}) \nonumber \\
+&:= \sum_{k=1}^{K} \min\!\big(\tau_{k, m_k}(u),\, \tau_{k, \max(1, m_k - 1)}(u)\big)
 + u^{m_{\mathrm{tail}}} \frac{m_{\mathrm{tail}} - 1}{m_{\mathrm{tail}} - 2} \cdot \frac{1}{\binom{K + m_{\mathrm{tail}} - 1}{m_{\mathrm{tail}} - 2}} \in \Q,
-\end{equation}
+\end{align}
 where $m_k := \lfloor k/(u - 1) \rfloor + 1$. Thus the purely rational inequality
 \begin{equation}\label{eq:cert-step}
 G_{\mathrm{upper}}(u; K, m_{\mathrm{tail}}) < e_{\mathrm{lo}}\, \ell(\ell - 1)
