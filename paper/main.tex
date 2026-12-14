@@ -53,9 +53,9 @@ Exact Sharp Constants for Wiener Power Sums under Uniform Resolvent Bounds on Hi
 \begin{abstract}
 Let $T$ be a bounded linear operator on a nonzero complex Banach space $X$ with spectrum contained in the open unit disc $\D$ and uniform exterior resolvent bound $M := \sup_{\abs{z} \ge 1} \norm{(zI - T)^{-1}} < \infty$. Olavi Nevanlinna proved the quantitative Wiener power-sum inequality $\sum_{j=1}^{\infty} \norm{T^j} \le C M(M - 1)$ with $C = 4$, and in the 2017 AIM Workshop on Crouzeix's Conjecture (Section~8, Problem~8.2) asked for the best constant $C$. We determine the exact global sharp constants for both complex Hilbert spaces and arbitrary complex Banach spaces, determine the exact Hilbert extremal function for every $M > 1$, and establish a strict geometric separation between Hilbert and Banach spaces already in dimension two.
 
-First, on every complex Hilbert space $\Hilb$ and for every $M > 1$ and $k \ge 1$, we prove the sharp individual power bound $\norm{T^k} \le (M - M^{-1})(1 - M^{-1})^{k-1}$ via a Parseval telescoping identity on $L^2(\T; \Hilb)$ with piecewise-geometric multipliers, and construct explicit $(k+1) \times (k+1)$ real weighted nilpotent shifts $T_k(M)$ attaining equality for every $(k, M)$ via a bidiagonal sum-of-squares factorization. Summing over $k$ yields the exact extremal function $\sup_{M(T) \le M} \sum_{j=1}^{\infty} \norm{T^j} = M^2 - 1$ for every $M > 1$ (attained on separable $\Hilb$ by $\bigoplus_{k=1}^{\infty} T_k(M)$, which also shows that the spectral radius bound $r(T) \le 1 - M^{-1}$ is sharp, and approached arbitrarily closely in finite dimensions), together with exact simultaneous weighted $\ell_p$ power-sum formulas. Consequently, the exact global Hilbert constant is $C_{\mathrm{Hilb}} = 2$ (strictly unattained and approached as $M \to 1^+$ by $2 \times 2$ nilpotents), while the large-$M$ Hilbert asymptotic constant is $C_{\mathrm{Hilb}}^{\infty} = 1$.
+First, on every complex Hilbert space $\Hilb$ and for every $M > 1$ and $k \ge 1$, we prove the sharp individual power bound $\norm{T^k} \le (M - M^{-1})(1 - M^{-1})^{k-1}$ whenever $M(T) \le M$ via a Parseval telescoping identity on $L^2(\T; \Hilb)$ with piecewise-geometric multipliers, and construct explicit $(k+1) \times (k+1)$ real weighted nilpotent shifts $T_k(M)$ attaining equality for every $(k, M)$ via a bidiagonal sum-of-squares factorization. Summing over $k$ yields the exact extremal function $\sup_{M(T) \le M} \sum_{j=1}^{\infty} \norm{T^j} = M^2 - 1$ for every $M > 1$ (attained on separable $\Hilb$ by $\bigoplus_{k=1}^{\infty} T_k(M)$, which also shows that the spectral radius bound $\operatorname{spr}(T) \le 1 - M^{-1}$ is sharp, and approached arbitrarily closely in finite dimensions), together with exact simultaneous weighted $\ell_p$ power-sum formulas. Consequently, the exact global Hilbert constant is $C_{\mathrm{Hilb}} = 2$ (strictly unattained and approached as $M \to 1^+$ by $2 \times 2$ nilpotents), while the large-$M$ Hilbert asymptotic constant is $C_{\mathrm{Hilb}}^{\infty} = 1$.
 
-Second, on arbitrary complex Banach spaces $X$, we prove the exact global best constant $C_{\mathrm{Ban}} = e = 2.718281828\ldots$, strictly improving $C = 4$ and separating Banach from Hilbert geometry ($2 < e$). Using the classical $m$-fold resolvent Cauchy estimate $\norm{T^k} \le g_k(M) := \inf_{m \ge 1} M^m / \binom{k + m - 1}{m - 1}$, we establish via a three-regime proof that $G(M) := \sum_{k=1}^{\infty} g_k(M) < e M(M - 1)$ strictly for all $M > 1$, together with the exact value $G(2) = 2 + \pi$, a two-sided near-$1^+$ expansion, a reciprocal binomial telescoping identity, and the large-$M$ limit $C_* := \lim_{M \to \infty} G(M)/(M(M-1)) = 2.274571474\ldots < e$. Thus $C_{\mathrm{Ban}} = e$ is never attained; we show that it is approached arbitrarily closely as $M \to 1^+$ in every complex dimension $d \ge 2$ on the classical two-dimensional Bohnenblust-Karlin extremal space $\mathcal{E} = (\C^2, \norm{\cdot}_{\mathcal{E}})$ of Glickfeld and Crabb-Duncan-McGregor, where the nilpotent shift $T_t(a, b) = (t b, 0)$ satisfies $M(T_t) = e^t$ and $\norm{T_t}_{\mathcal{E} \to \mathcal{E}} = e t$ for all $t \in (0, 1]$ (while the fixed-$M$ Banach extremal function $\Phi_{\mathrm{Ban}}(M)$ and the large-$M$ asymptotic constant $C_{\mathrm{Ban}}^{\infty} \in [1, C_*]$ remain open). Finally, we prove the universal numerical-index lower bound $C(X) \ge 1/n(X)$ for every complex Banach space $X$ with $\dim X \ge 2$, yielding explicit $\ell_p$ bounds and the dimensional hierarchy $1 = C(X_1) < 2 = C_{\mathrm{Hilb}}(d) < e = C_{\mathrm{Ban}}(d) < 4$ for all $d \ge 2$. The intermediate exact rational interval certificate (253 contiguous subintervals compressed into 21 uniform rational blocks) is embedded in Appendix~\ref{app:regime2} and verified alongside 55-digit arithmetic, adversarial tests, and 27 discrete algebraic and arithmetic core theorems in constructive Lean~4.36.0.
+Second, on arbitrary complex Banach spaces $X$, we prove the exact global best constant $C_{\mathrm{Ban}} = e = 2.718281828\ldots$, strictly improving $C = 4$ and separating Banach from Hilbert geometry ($2 < e$). Using the classical $m$-fold resolvent Cauchy estimate $\norm{T^k} \le g_k(M) := \inf_{m \ge 1} M^m / \binom{k + m - 1}{m - 1}$, we establish via a three-regime proof that $G(M) := \sum_{k=1}^{\infty} g_k(M) < e M(M - 1)$ strictly for all $M > 1$, together with the exact value $G(2) = 2 + \pi$, a two-sided near-$1^+$ expansion, a reciprocal binomial telescoping identity, and the large-$M$ limit $C_* := \lim_{M \to \infty} G(M)/(M(M-1)) = 2.274571474\ldots < e$. Thus $C_{\mathrm{Ban}} = e$ is never attained; we show that it is approached arbitrarily closely as $M \to 1^+$ in every complex dimension $d \ge 2$ on the two-dimensional space $\mathcal{E} = (\C^2, \norm{\cdot}_{\mathcal{E}})$ extremal for the Bohnenblust-Karlin constant $1/e$ (due to Glickfeld and Crabb-Duncan-McGregor), where the nilpotent shift $N_t(a, b) = (t b, 0)$ satisfies $M(N_t) = e^t$ and $\norm{N_t}_{\mathcal{E} \to \mathcal{E}} = e t$ for all $t \in (0, 1]$ (while the fixed-$M$ Banach extremal function $\Phi_{\mathrm{Ban}}(M)$ and the large-$M$ asymptotic constant $C_{\mathrm{Ban}}^{\infty} \in [1, C_*]$ remain open). Finally, we prove the universal numerical-index lower bound $C(X) \ge 1/n(X)$ for every complex Banach space $X$ with $\dim X \ge 2$, yielding explicit $\ell_p$ bounds and the dimensional hierarchy $1 = C(X_1) < 2 = C_{\mathrm{Hilb}}(d) < e = C_{\mathrm{Ban}}(d) < 4$ for all $d \ge 2$. The intermediate exact rational interval certificate (253 contiguous subintervals compressed into 21 uniform rational blocks) is embedded in Appendix~\ref{app:regime2} and verified alongside 55-digit arithmetic, adversarial tests, and 27 discrete algebraic and arithmetic core theorems in constructive Lean~4.36.0.
 \end{abstract}
 
 \maketitle
@@ -93,11 +93,11 @@ When $\mathcal{C}$ consists of a single Banach space $X$, we write $\Phi_X(M)$, 
 We determine the exact global constants $C_{\mathrm{Hilb}} = 2$ and $C_{\mathrm{Ban}} = e$, solving AIM Problem~8.2 in both the Hilbert and general Banach settings, and determine the exact Hilbert extremal function $\Phi_{\mathrm{Hilb}}(M) = M^2 - 1$ for every $M > 1$.
 
 \begin{theorem}[Exact sharp individual power bound on Hilbert spaces]\label{thm:hilbert-power}
-Let $\Hilb$ be a complex Hilbert space, and let $T \in \BH$ satisfy $\sigma(T) \subset \D$ and $M := M(T) \in (1, \infty)$. Then for every integer $k \ge 1$,
+Let $\Hilb$ be a complex Hilbert space, let $M \in (1, \infty)$, and let $T \in \BH$ satisfy $\sigma(T) \subset \D$ and $M(T) \le M$. Then for every integer $k \ge 1$,
 \begin{equation}\label{eq:hilbert-power}
 \norm{T^k} \le \left(M - \frac{1}{M}\right)\left(1 - \frac{1}{M}\right)^{k-1}.
 \end{equation}
-Moreover, for every integer $k \ge 1$ and every real $M > 1$, equality in \eqref{eq:hilbert-power} is attained by the explicit $(k+1) \times (k+1)$ real weighted nilpotent shift $T_k(M) \in M_{k+1}(\R)$ with superdiagonal entries
+Moreover, for every integer $k \ge 1$ and every real $M > 1$, equality in \eqref{eq:hilbert-power} is attained by the explicit $(k+1) \times (k+1)$ real weighted nilpotent shift $T_k(M) \in \R^{(k+1)\times(k+1)}$ with superdiagonal entries
 \begin{align}\label{eq:Tk-weights}
 w_1 &= M - \frac{1}{M} \quad (k = 1), \nonumber \\
 w_1 &= w_k = \sqrt{(M - 1)\!\left(1 - \frac{1}{M^2}\right)},\qquad
@@ -115,23 +115,23 @@ For every real $M > 1$, the exact Hilbert-space Wiener power-sum extremal functi
 \begin{equation}\label{eq:Phi-hilb}
 \Phi_{\mathrm{Hilb}}(M) = M^2 - 1 = \left(1 + \frac{1}{M}\right) M(M - 1) < 2 M(M - 1).
 \end{equation}
-Equality $\sum_{j=1}^{\infty} \norm{T^j} = M^2 - 1$ is attained on the separable Hilbert space $\Hilb = \bigoplus_{k=1}^{\infty} \ell_2^{k+1}$ by the bounded orthogonal direct sum $T(M) := \bigoplus_{k=1}^{\infty} T_k(M)$, which satisfies $\sigma(T(M)) \subseteq \overline{D}(0, 1 - M^{-1}) \subset \D$, spectral radius $r(T(M)) = 1 - M^{-1}$ (showing that Lemma~\ref{lem:prelim}\textup{(b)} is sharp), and $M(T(M)) = M$, and is approached arbitrarily closely by the finite-dimensional nilpotent truncations $T^{(K)}(M) := \bigoplus_{k=1}^{K} T_k(M)$. Consequently:
+Equality $\sum_{j=1}^{\infty} \norm{T^j} = M^2 - 1$ is attained on the separable Hilbert space $\Hilb = \bigoplus_{k=1}^{\infty} \ell_2^{k+1}$ by the bounded orthogonal direct sum $T(M) := \bigoplus_{k=1}^{\infty} T_k(M)$, which satisfies $\sigma(T(M)) \subseteq \overline{\D}(0, 1 - M^{-1}) \subset \D$, spectral radius $\operatorname{spr}(T(M)) = 1 - M^{-1}$ (showing that Lemma~\ref{lem:prelim}\textup{(b)} is sharp), and $M(T(M)) = M$, and is approached arbitrarily closely by the finite-dimensional nilpotent truncations $T^{(K)}(M) := \bigoplus_{k=1}^{K} T_k(M)$. Consequently:
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
 \item The exact global Hilbert constant is $C_{\mathrm{Hilb}} = 2$ (strictly unattained for any nonzero $T$, and approached as $M \to 1^+$ already by the $2 \times 2$ nilpotent shift $T_1(M)$).
 \item The exact asymptotic Hilbert constant is $C_{\mathrm{Hilb}}^{\infty} = \lim_{M \to \infty} \Phi_{\mathrm{Hilb}}(M)/(M(M-1)) = 1$.
-\item More generally, for every nonnegative weight sequence $(\omega_k)_{k=1}^{\infty}$ and every exponent $p \in (0, \infty)$, the following identity holds in $[0, \infty]$:
+\item More generally, for every nonnegative weight sequence $(\omega_k)_{k=1}^{\infty}$ and every exponent $p \in (0, \infty)$, the following identity holds in $[0, \infty]$ over the class of all complex Hilbert spaces (and equally on any fixed infinite-dimensional complex Hilbert space $\Hilb$, whereas simultaneous attainment for all $k$ is impossible in any fixed finite dimension):
 \begin{equation}\label{eq:weighted-lp}
-\sup_{\substack{T \in \BH,\; \sigma(T) \subset \D \\ M(T) \le M}} \sum_{k=1}^{\infty} \omega_k \norm{T^k}^p
+\sup_{\substack{\Hilb\text{ Hilbert},\; T \in \BH \\ \sigma(T) \subset \D,\; M(T) \le M}} \sum_{k=1}^{\infty} \omega_k \norm{T^k}^p
 = \left(M - \frac{1}{M}\right)^p \sum_{k=1}^{\infty} \omega_k \left(1 - \frac{1}{M}\right)^{p(k-1)}.
 \end{equation}
-In particular, $\sup_{M(T) \le M} \sum_{k=1}^{\infty} \norm{T^k}^2 = (M^2 - 1)^2 / (2M - 1)$.
+In particular, $\sup_{\Hilb,\; M(T) \le M} \sum_{k=1}^{\infty} \norm{T^k}^2 = (M^2 - 1)^2 / (2M - 1)$.
 \end{enumerate}
 \end{theorem}
 
 Turning to arbitrary complex Banach spaces, Hilbert-space Parseval orthogonality is unavailable, and the global best constant strictly increases from $2$ to $e$.
 
 \begin{theorem}[Exact global best constant $C_{\mathrm{Ban}} = e$ on all complex Banach spaces]\label{thm:banach-e}
-Let $X$ be any complex Banach space, and let $T \in \BX$ satisfy $\sigma(T) \subset \D$ and $M := M(T) \in (1, \infty)$. Then for every integer $k \ge 1$,
+Let $X$ be any nonzero complex Banach space, let $M \in (1, \infty)$, and let $T \in \BX$ satisfy $\sigma(T) \subset \D$ and $M(T) \le M$. Then for every integer $k \ge 1$,
 \begin{equation}\label{eq:banach-power}
 \norm{T^k} \le g_k(M) := \inf_{m \ge 1} \frac{M^m}{\binom{k + m - 1}{m - 1}},
 \end{equation}
@@ -151,21 +151,21 @@ As $M \to \infty$,
 = C_* := 1 + \ln 2 + \sum_{m=3}^{\infty} \frac{(m - 1)!}{m - 2}\!\left(\frac{1}{(m - 1)^{m - 2}} - \frac{1}{m^{m - 2}}\right)
 \approx 2.274571474 < e.
 \end{equation}
-\item \textup{(Approaching $e$ in dimension two.)} On the classical two-dimensional Bohnenblust-Karlin extremal space $\mathcal{E} = (\C^2, \norm{\cdot}_{\mathcal{E}})$ \cite{Glickfeld1970,CrabbDuncanMcGregor1972} with closed-form norm
+\item \textup{(Approaching $e$ in dimension two.)} On the two-dimensional space $\mathcal{E} = (\C^2, \norm{\cdot}_{\mathcal{E}})$ extremal for the Bohnenblust-Karlin constant $1/e$ \cite{Glickfeld1970,CrabbDuncanMcGregor1972} with closed-form norm
 \begin{equation}\label{eq:E-norm}
 \norm{(a, b)}_{\mathcal{E}} := \sup_{z \in \C} \abs{a + b z} e^{-\abs{z}} = \begin{cases} \abs{a}, & \abs{b} \le \abs{a}, \\ \abs{b} \exp(\abs{a}/\abs{b} - 1), & \abs{b} > \abs{a}, \end{cases}
 \end{equation}
-the nilpotent shift $T_t(a, b) = (t b, 0)$ satisfies $\sigma(T_t) = \{0\}$, $M(T_t) = e^t$, and $\sum_{j=1}^{\infty} \norm{T_t^j}_{\mathcal{E} \to \mathcal{E}} = \norm{T_t}_{\mathcal{E} \to \mathcal{E}} = e t$ for every $t \in (0, 1]$ (in particular attaining equality in \eqref{eq:banach-power} at $k = 1$ whenever $t = 1/m$, $m \in \N_{\ge 1}$). Therefore
+the nilpotent shift $N_t(a, b) = (t b, 0)$ satisfies $\sigma(N_t) = \{0\}$, $M(N_t) = e^t$, and $\sum_{j=1}^{\infty} \norm{N_t^j}_{\mathcal{E} \to \mathcal{E}} = \norm{N_t}_{\mathcal{E} \to \mathcal{E}} = e t$ for every $t \in (0, 1]$ (in particular attaining equality in \eqref{eq:banach-power} at $k = 1$ whenever $t = 1/m$, $m \in \N_{\ge 1}$). Therefore
 \begin{equation}\label{eq:E-limit}
-\frac{\sum_{j=1}^{\infty} \norm{T_t^j}_{\mathcal{E} \to \mathcal{E}}}{M(T_t)(M(T_t) - 1)} = \frac{e t}{e^t(e^t - 1)} \xrightarrow{\;t \to 0^+\;} e.
+\frac{\sum_{j=1}^{\infty} \norm{N_t^j}_{\mathcal{E} \to \mathcal{E}}}{M(N_t)(M(N_t) - 1)} = \frac{e t}{e^t(e^t - 1)} \xrightarrow{\;t \to 0^+\;} e.
 \end{equation}
 \item \textup{(Exact global constant and large-$M$ enclosure.)} Consequently, the exact global Banach constant is $C_{\mathrm{Ban}} = e = 2.718281828\ldots$ (strictly unattained by \eqref{eq:G-lt-e}), while the large-$M$ asymptotic constant satisfies $1 \le C_{\mathrm{Ban}}^{\infty} \le C_* < e < 4$.
 \end{enumerate}
 \end{theorem}
 
-An interpretive point deserves explicit emphasis. While Theorem~\ref{thm:banach-e} answers AIM Problem~8.2 in full by proving $C_{\mathrm{Ban}} = e$, the global Banach constant $e$ is governed entirely by the perturbative regime $M \to 1^+$, where the problem reduces to first-order resolvent growth and the classical Bohnenblust-Karlin extremal space $\mathcal{E}$ achieves $1/n(\mathcal{E}) = e$. By contrast, in the large-$M$ regime (which motivates the quadratic scaling $M(M - 1)$ in \eqref{eq:nevanlinna-4}), the exact Hilbert constant drops from $C_{\mathrm{Hilb}} = 2$ to $C_{\mathrm{Hilb}}^{\infty} = 1$, and even the termwise Cauchy majorant $G(M)/(M(M-1))$ drops from $e$ down to $C_* \approx 2.2746 < e$. Determining the exact fixed-$M$ Banach extremal function $\Phi_{\mathrm{Ban}}(M)$ and the large-$M$ Banach asymptotic constant $C_{\mathrm{Ban}}^{\infty} \in [1, C_*]$ remains open (see Remark~\ref{rem:open}).
+An interpretive point deserves explicit emphasis. While Theorem~\ref{thm:banach-e} answers AIM Problem~8.2 in full by proving $C_{\mathrm{Ban}} = e$, the global Banach constant $e$ is governed entirely by the perturbative regime $M \to 1^+$, where the problem reduces to first-order resolvent growth and the space $\mathcal{E}$ extremal for the Bohnenblust-Karlin constant achieves $1/n(\mathcal{E}) = e$. By contrast, in the large-$M$ regime (which motivates the quadratic scaling $M(M - 1)$ in \eqref{eq:nevanlinna-4}), the exact Hilbert constant drops from $C_{\mathrm{Hilb}} = 2$ to $C_{\mathrm{Hilb}}^{\infty} = 1$, and even the termwise Cauchy majorant $G(M)/(M(M-1))$ drops from $e$ down to $C_* \approx 2.2746 < e$. Determining the exact fixed-$M$ Banach extremal function $\Phi_{\mathrm{Ban}}(M)$ and the large-$M$ Banach asymptotic constant $C_{\mathrm{Ban}}^{\infty} \in [1, C_*]$ remains open (see Remark~\ref{rem:open}).
 
-The structural mechanism underlying the global separation $C_{\mathrm{Hilb}} = 2 < e = C_{\mathrm{Ban}}$ is the Banach-space numerical index $n(X) := \inf \{ v(T) : T \in \BX,\; \norm{T} = 1 \}$, where $v(T)$ denotes the spatial numerical radius \cite{Lumer1961,BonsallDuncan1971}. Recall that $n(\Hilb) = 1/2$ for every complex Hilbert space of dimension at least $2$, while $\inf_X n(X) = 1/e$ across all complex Banach spaces by the Bohnenblust-Karlin and Glickfeld theorems \cite{BohnenblustKarlin1955,Glickfeld1970,DuncanMcGregorPryceWhite1970}.
+The structural mechanism underlying the global separation $C_{\mathrm{Hilb}} = 2 < e = C_{\mathrm{Ban}}$ is the Banach-space numerical index $n(X) := \inf \{ v(T) : T \in \BX,\; \norm{T} = 1 \}$, where $v(T)$ denotes the spatial numerical radius \cite{Lumer1961,BonsallDuncan1971}. Recall that $n(\Hilb) = 1/2$ for every complex Hilbert space of dimension at least $2$; for general complex Banach spaces, the Bohnenblust-Karlin Banach-algebra inequality $\norm{a} \le e\, v(a)$ \cite{BohnenblustKarlin1955} implies $n(X) \ge 1/e$, and Glickfeld \cite{Glickfeld1970} together with Duncan, McGregor, Pryce, and White \cite{DuncanMcGregorPryceWhite1970} established the exact complex range $[1/e, 1]$ with $\inf_X n(X) = 1/e$ already attained in dimension two (see also \cite{CrabbDuncanMcGregor1972}).
 
 \begin{theorem}[Universal numerical-index lower bound, $\ell_p$ bounds, and dimensional hierarchy]\label{thm:num-index}
 Let $X$ be a complex Banach space.
@@ -209,7 +209,7 @@ Nevanlinna (2001) & $\le 8$ & $\le 4$ & $\le 4$ & \cite{Nevanlinna2001,AIMCrouze
 
 \subsection{Organization and Verification Architecture}
 
-Section~\ref{sec:prelim} establishes the preliminary resolvent equivalences, spectral radius bound $r(T) \le 1 - M^{-1}$, and $M = 1$ rigidity. Section~\ref{sec:hilbert} proves Theorems~\ref{thm:hilbert-power} and \ref{thm:hilbert-sum} via the Parseval telescoping identity, the bidiagonal sum-of-squares factorization of $T_k(M)$, and the infinite direct-sum spectral analysis. Section~\ref{sec:banach} proves Theorem~\ref{thm:banach-e}: the classical $m$-fold resolvent Cauchy bound, the exact evaluation $G(2) = 2 + \pi$, the reciprocal binomial telescoping identity, the complete three-regime proof of $G(M) < e M(M - 1)$ across $(1, e^{3/50}]$, $[53/50, 8]$, and $[8, \infty)$, the large-$M$ limit $C_*$, and the exact resolvent computation on $\mathcal{E}$. Section~\ref{sec:num-index} proves Theorem~\ref{thm:num-index} and records two open problems on Banach-space large-$M$ asymptotics. Section~\ref{sec:verification} documents our five-layer verification architecture (exact rational arithmetic, 55-digit arbitrary-precision cross-checks, adversarial \texttt{pytest} suite, 27 discrete Lean~4.36.0 core theorems listed explicitly in Table~\ref{tab:lean-theorems}, and clean \LaTeX\ plus continuous integration), and Appendix~\ref{app:regime2} embeds the complete 21-block exact rational specification of all 253 Regime~2 intervals.
+Section~\ref{sec:prelim} establishes the preliminary resolvent equivalences, spectral radius bound $\operatorname{spr}(T) \le 1 - M^{-1}$, and $M = 1$ rigidity. Section~\ref{sec:hilbert} proves Theorems~\ref{thm:hilbert-power} and \ref{thm:hilbert-sum} via the Parseval telescoping identity, the bidiagonal sum-of-squares factorization of $T_k(M)$, and the infinite direct-sum spectral analysis. Section~\ref{sec:banach} proves Theorem~\ref{thm:banach-e}: the classical $m$-fold resolvent Cauchy bound, the exact evaluation $G(2) = 2 + \pi$, the reciprocal binomial telescoping identity, the complete three-regime proof of $G(M) < e M(M - 1)$ across $(1, e^{3/50}]$, $[53/50, 8]$, and $[8, \infty)$, the large-$M$ limit $C_*$, and the exact resolvent computation on $\mathcal{E}$. Section~\ref{sec:num-index} proves Theorem~\ref{thm:num-index} and records two open problems on Banach-space large-$M$ asymptotics. Section~\ref{sec:verification} documents our five-layer verification architecture (exact rational arithmetic, 55-digit arbitrary-precision cross-checks, adversarial \texttt{pytest} suite, 27 discrete Lean~4.36.0 core theorems listed explicitly in Table~\ref{tab:lean-theorems}, and clean \LaTeX\ plus continuous integration), and Appendix~\ref{app:regime2} embeds the complete 21-block exact rational specification of all 253 Regime~2 intervals.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -222,7 +222,7 @@ Let $X$ be a nonzero complex Banach space and let $T \in \BX$ satisfy $\sigma(T)
 \begin{equation}\label{eq:M-equiv}
 M = \sup_{\abs{z} \ge 1} \norm{(zI - T)^{-1}} = \sup_{\abs{z} = 1} \norm{(zI - T)^{-1}} = \sup_{\abs{w} \le 1} \norm{(I - w T)^{-1}} \ge 1.
 \end{equation}
-\item \textup{(Spectral radius bound.)} The spectral radius satisfies $r(T) \le 1 - M^{-1} < 1$, and the Neumann series $(I - w T)^{-1} = \sum_{j=0}^{\infty} w^j T^j$ converges absolutely in operator norm on $\overline{\D}$.
+\item \textup{(Spectral radius bound.)} The spectral radius satisfies $\operatorname{spr}(T) \le 1 - M^{-1} < 1$, and the Neumann series $(I - w T)^{-1} = \sum_{j=0}^{\infty} w^j T^j$ converges absolutely in operator norm on $\overline{\D}$.
 \item \textup{($M = 1$ rigidity.)} One has $M = 1$ if and only if $T = 0$.
 \end{enumerate}
 \end{lemma}
@@ -234,7 +234,7 @@ Since $\sigma(T) \subset \D$, the operator-valued function $F(w) := (I - w T)^{-
 \]
 For any $\abs{z} > 1$, $\norm{(zI - T)^{-1}} = \abs{z}^{-1} \norm{F(z^{-1})} \le \norm{F(z^{-1})} \le \sup_{\abs{w} = 1} \norm{F(w)}$, which establishes the three equalities in \eqref{eq:M-equiv}. Evaluating at $w = 0$ gives $M \ge \norm{F(0)} = \norm{I} = 1$, proving (a).
 
-For (b), let $\lambda \in \sigma(T) \subset \D$. If $\lambda = 0$, then $\abs{\lambda} = 0 \le 1 - M^{-1}$ since $M \ge 1$. If $\lambda \neq 0$, set $z_0 := \lambda / \abs{\lambda} \in \partial \D$. Since $\norm{(z_0 I - T)^{-1}} \le M$, the standard Neumann-series perturbation theorem implies that the open disc $D(z_0, M^{-1})$ lies in the resolvent set $\rho(T)$. Hence $1 - \abs{\lambda} = \abs{z_0 - \lambda} \ge M^{-1}$, so $\abs{\lambda} \le 1 - M^{-1}$. Taking the supremum over $\lambda \in \sigma(T)$ yields $r(T) \le 1 - M^{-1} < 1$, whence $\sum_{j=0}^{\infty} \norm{T^j} < \infty$ by the Gelfand spectral radius formula.
+For (b), let $\lambda \in \sigma(T) \subset \D$. If $\lambda = 0$, then $\abs{\lambda} = 0 \le 1 - M^{-1}$ since $M \ge 1$. If $\lambda \neq 0$, set $z_0 := \lambda / \abs{\lambda} \in \partial \D$. Since $\norm{(z_0 I - T)^{-1}} \le M$, the standard Neumann-series perturbation theorem implies that the open disc $D(z_0, M^{-1})$ lies in the resolvent set $\rho(T)$. Hence $1 - \abs{\lambda} = \abs{z_0 - \lambda} \ge M^{-1}$, so $\abs{\lambda} \le 1 - M^{-1}$. Taking the supremum over $\lambda \in \sigma(T)$ yields $\operatorname{spr}(T) \le 1 - M^{-1} < 1$, whence $\sum_{j=0}^{\infty} \norm{T^j} < \infty$ by the Gelfand spectral radius formula.
 
 For (c), if $T = 0$, then $(zI - T)^{-1} = z^{-1} I$, so $M = 1$. Conversely, suppose $M = 1$. By (b), the Neumann series $(I - w T)^{-1} = \sum_{j=0}^{\infty} w^j T^j$ converges absolutely in operator norm on $\overline{\D}$, so for every integer $m \ge 1$ its $m$-fold Cauchy product $(I - w T)^{-m} = \sum_{k=0}^{\infty} \binom{k + m - 1}{m - 1} w^k T^k$ converges uniformly on $\abs{w} = 1$. Extracting the $k = 1$ coefficient via Cauchy's integral formula gives $m T = \frac{1}{2\pi} \int_{0}^{2\pi} e^{-i\theta} (I - e^{i\theta} T)^{-m} \, d\theta$. By submultiplicativity and (a), $m \norm{T} \le \sup_{\abs{w} = 1} \norm{(I - w T)^{-1}}^m = M^m = 1$, so $\norm{T} \le 1/m$ for every $m \ge 1$, whence $T = 0$.
 \end{proof}
@@ -252,7 +252,7 @@ Fix a unit vector $x \in \Hilb$ and an integer $k \ge 1$. Define the real sequen
 \alpha_k \left(1 + \dfrac{1}{M}\right)^{-(j - k)}, & j \ge k + 1.
 \end{cases}
 \end{equation}
-Since $r(T) < 1$ by Lemma~\ref{lem:prelim}(b) and $\alpha_j$ decays geometrically as $j \to \infty$, we have $\sum_{j=0}^{\infty} \abs{\alpha_j} \norm{T^j x} < \infty$. Therefore the $\Hilb$-valued Fourier series
+Since $\operatorname{spr}(T) < 1$ by Lemma~\ref{lem:prelim}(b) and $\alpha_j$ decays geometrically as $j \to \infty$, we have $\sum_{j=0}^{\infty} \abs{\alpha_j} \norm{T^j x} < \infty$. Therefore the $\Hilb$-valued Fourier series
 \[
 v(\theta) := \sum_{j=0}^{\infty} \alpha_j e^{-i j \theta} T^j x
 \]
@@ -262,7 +262,7 @@ converges absolutely and uniformly for $\theta \in [0, 2\pi]$. Applying the boun
 &= \sum_{j=0}^{\infty} \alpha_j e^{-i(j-1)\theta} T^j x - \sum_{j=0}^{\infty} \alpha_j e^{-i j \theta} T^{j+1} x \nonumber \\
 &= \alpha_0 e^{i\theta} x + \sum_{j=1}^{\infty} (\alpha_j - \alpha_{j-1}) e^{-i(j-1)\theta} T^j x, \label{eq:telescope-vec}
 \end{align}
-with absolute uniform convergence on $[0, 2\pi]$. For every $\theta \in [0, 2\pi]$, since $\norm{(e^{i\theta} I - T)^{-1}} \le M$, setting $u(\theta) := (e^{i\theta} I - T) v(\theta)$ gives $\norm{v(\theta)} = \norm{(e^{i\theta} I - T)^{-1} u(\theta)} \le M \norm{u(\theta)}$, hence
+with absolute uniform convergence on $[0, 2\pi]$. For every $\theta \in [0, 2\pi]$, since $M(T) \le M$ implies $\norm{(e^{i\theta} I - T)^{-1}} \le M$ (valid for all $T \in \BH$ with $M(T) \le M$, including $T = 0$ where $M(T) = 1$), setting $u(\theta) := (e^{i\theta} I - T) v(\theta)$ gives $\norm{v(\theta)} = \norm{(e^{i\theta} I - T)^{-1} u(\theta)} \le M \norm{u(\theta)}$, hence
 \begin{equation}\label{eq:pointwise-M2}
 \norm{(e^{i\theta} I - T) v(\theta)}^2 \ge \frac{1}{M^2} \norm{v(\theta)}^2 \qquad \text{for all } \theta \in [0, 2\pi].
 \end{equation}
@@ -307,11 +307,11 @@ Taking square roots and taking the supremum over all unit vectors $x \in \Hilb$ 
 \subsection{Exact Sharpness via Bidiagonal Sum-of-Squares Factorization}
 
 \begin{proof}[Proof of Theorem~\ref{thm:hilbert-power} (Exact sharpness)]
-Fix $M > 1$ and $k \ge 1$, and set $\delta := 1 - M^{-2} > 0$, $c := 1 - M^{-1} > 0$, and $\gamma := \sqrt{(M - 1)\delta} > 0$. Let $T_k(M) \in M_{k+1}(\R)$ be the upper nilpotent shift with superdiagonal entries \eqref{eq:Tk-weights}. Clearly $T_k(M)^{k+1} = 0$, so $\sigma(T_k(M)) = \{0\} \subset \D$.
+Fix $M > 1$ and $k \ge 1$, and set $\delta := 1 - M^{-2} > 0$, $c := 1 - M^{-1} > 0$, and $\gamma := \sqrt{(M - 1)\delta} > 0$. Let $T_k(M) \in \R^{(k+1)\times(k+1)}$ be the upper nilpotent shift with superdiagonal entries \eqref{eq:Tk-weights}. Clearly $T_k(M)^{k+1} = 0$, so $\sigma(T_k(M)) = \{0\} \subset \D$.
 
-First, for every $\theta \in [0, 2\pi]$, consider the diagonal unitary matrix $D_\theta := \mathrm{diag}(1, e^{-i\theta}, \ldots, e^{-i k \theta})$. A direct calculation gives $D_\theta T_k(M) D_\theta^* = e^{i\theta} T_k(M)$, hence
+First, for every $\theta \in [0, 2\pi]$, consider the diagonal unitary matrix $U_\theta := \mathrm{diag}(1, e^{-i\theta}, \ldots, e^{-i k \theta})$. A direct calculation gives $U_\theta T_k(M) U_\theta^* = e^{i\theta} T_k(M)$, hence
 \[
-e^{-i\theta} D_\theta (e^{i\theta} I - T_k(M)) D_\theta^* = I - T_k(M).
+e^{-i\theta} U_\theta (e^{i\theta} I - T_k(M)) U_\theta^* = I - T_k(M).
 \]
 Consequently, $\norm{(e^{i\theta} I - T_k(M))^{-1}}_2 = \norm{(I - T_k(M))^{-1}}_2$ is independent of $\theta \in [0, 2\pi]$, and by Lemma~\ref{lem:prelim}(a),
 \begin{align*}
@@ -389,15 +389,15 @@ converges for every $k \ge 1$ with the uniform bound
 \norm{(zI - T_k(M))^{-1}}_2 \le \frac{M}{1 - M(1 - \abs{z})} < \infty.
 \]
 \end{itemize}
-Therefore, for every $\abs{z} > 1 - M^{-1}$, the direct sum $\bigoplus_{k=1}^{\infty} (zI - T_k(M))^{-1}$ defines a bounded two-sided inverse of $zI - T(M)$ on $\Hilb$. Hence $\sigma(T(M)) \subseteq \overline{D}(0, 1 - M^{-1}) \subset \D$, and
+Therefore, for every $\abs{z} > 1 - M^{-1}$, the direct sum $\bigoplus_{k=1}^{\infty} (zI - T_k(M))^{-1}$ defines a bounded two-sided inverse of $zI - T(M)$ on $\Hilb$. Hence $\sigma(T(M)) \subseteq \overline{\D}(0, 1 - M^{-1}) \subset \D$, and
 \[
 M(T(M)) = \sup_{\abs{z} = 1} \sup_{k \ge 1} \norm{(zI - T_k(M))^{-1}}_2 = M.
 \]
 For every integer $k \ge 1$,
 \[
-\norm{T(M)^k} = \sup_{m \ge 1} \norm{T_m(M)^k}_2 \ge \norm{T_k(M)^k}_2 = \left(M - \frac{1}{M}\right)\left(1 - \frac{1}{M}\right)^{k-1}.
+\norm{T(M)^k} = \sup_{n \ge 1} \norm{T_n(M)^k}_2 \ge \norm{T_k(M)^k}_2 = \left(M - \frac{1}{M}\right)\left(1 - \frac{1}{M}\right)^{k-1}.
 \]
-Combined with the upper bound \eqref{eq:hilbert-power}, equality holds for every $k \ge 1$ simultaneously. In particular, Gelfand's formula gives $r(T(M)) = \lim_{k \to \infty} \norm{T(M)^k}^{1/k} = 1 - M^{-1}$, showing that Lemma~\ref{lem:prelim}(b) is sharp for every $M > 1$. Summing over $k$ proves $\sum_{k=1}^{\infty} \norm{T(M)^k} = M^2 - 1$ as well as \eqref{eq:weighted-lp} in $[0, \infty]$ (including weight sequences for which the right-hand side diverges). For finite-dimensional approximation, the nilpotent direct sum $T^{(K)}(M) := \bigoplus_{k=1}^{K} T_k(M)$ on $\C^{K(K+3)/2}$ satisfies $\sigma(T^{(K)}(M)) = \{0\}$, $M(T^{(K)}(M)) = M$, and
+Combined with the upper bound \eqref{eq:hilbert-power}, equality holds for every $k \ge 1$ simultaneously. In particular, Gelfand's formula gives $\operatorname{spr}(T(M)) = \lim_{k \to \infty} \norm{T(M)^k}^{1/k} = 1 - M^{-1}$, showing that Lemma~\ref{lem:prelim}(b) is sharp for every $M > 1$. Summing over $k$ proves $\sum_{k=1}^{\infty} \norm{T(M)^k} = M^2 - 1$ as well as \eqref{eq:weighted-lp} in $[0, \infty]$ over the class of all complex Hilbert spaces (and equally on any fixed infinite-dimensional complex Hilbert space $\Hilb$, by isometric embedding of $\bigoplus_{k=1}^{\infty} \ell_2^{k+1}$ into $\Hilb$ and setting the operator to $0$ on the orthogonal complement; note that simultaneous attainment for all $k$ is impossible in any fixed finite dimension). For finite-dimensional approximation, the nilpotent direct sum $T^{(K)}(M) := \bigoplus_{k=1}^{K} T_k(M)$ on $\C^{K(K+3)/2}$ satisfies $\sigma(T^{(K)}(M)) = \{0\}$, $M(T^{(K)}(M)) = M$, and
 \[
 \sum_{j=1}^{\infty} \norm{(T^{(K)}(M))^j}_2 \ge \sum_{k=1}^{K} \norm{T_k(M)^k}_2 = (M^2 - 1)\!\left(1 - \left(1 - \frac{1}{M}\right)^K\right) \xrightarrow{\;K \to \infty\;} M^2 - 1.
 \]
@@ -421,7 +421,7 @@ Because the standard Hilbert-space complexification preserves operator norms of 
 We begin with the classical $m$-fold resolvent Cauchy power estimate from the resolvent-condition literature (see, for example, \cite{LubichNevanlinna1991,Nevanlinna1993,Nevanlinna2001}).
 
 \begin{proposition}[$m$-fold resolvent bound]\label{prop:m-fold}
-Let $X$ be a nonzero complex Banach space and let $T \in \BX$ satisfy $\sigma(T) \subset \D$ and $M := M(T) \in [1, \infty)$. Then for every integer $k \ge 1$ and every integer $m \ge 1$,
+Let $X$ be a nonzero complex Banach space, let $M \in [1, \infty)$, and let $T \in \BX$ satisfy $\sigma(T) \subset \D$ and $M(T) \le M$. Then for every integer $k \ge 1$ and every integer $m \ge 1$,
 \begin{equation}\label{eq:m-fold-bound}
 \norm{T^k} \le \tau_{k, m}(M) := \frac{M^m}{\binom{k + m - 1}{m - 1}}.
 \end{equation}
@@ -511,17 +511,17 @@ e_{\mathrm{lo}} := \sum_{j=0}^{14} \frac{1}{j!} < e < e_{\mathrm{hi}} := e_{\mat
 \subsubsection{Regime 1: Purely Analytic Proof on \texorpdfstring{$M \in (1, e^{3/50}]$}{M in (1, exp(3/50)]}}
 
 \begin{lemma}[Stirling-free factorial monotonicity]\label{lem:rk-mono}
-The sequence $r_k := k!\, e^k / (k^k \sqrt{k})$ ($k \ge 1$) is strictly decreasing, and $r_k \le r_3 = 2 e^3 / (9\sqrt{3}) < e$ for every integer $k \ge 3$.
+The sequence $\kappa_k := k!\, e^k / (k^k \sqrt{k})$ ($k \ge 1$) is strictly decreasing, and $\kappa_k \le \kappa_3 = 2 e^3 / (9\sqrt{3}) < e$ for every integer $k \ge 3$.
 \end{lemma}
 
 \begin{proof}
-For every $k \ge 1$, the ratio of consecutive terms is $r_{k+1} / r_k = e / (1 + k^{-1})^{k + 1/2}$. Setting $s := (2k + 1)^{-1} \in (0, 1)$, we have $1 + k^{-1} = (1 + s)/(1 - s)$, so
+For every $k \ge 1$, the ratio of consecutive terms is $\kappa_{k+1} / \kappa_k = e / (1 + k^{-1})^{k + 1/2}$. Setting $s := (2k + 1)^{-1} \in (0, 1)$, we have $1 + k^{-1} = (1 + s)/(1 - s)$, so
 \[
 \left(k + \frac{1}{2}\right)\ln\!\left(1 + \frac{1}{k}\right)
 = \frac{1}{2s}\ln\!\left(\frac{1 + s}{1 - s}\right)
 = \sum_{j=0}^{\infty} \frac{s^{2j}}{2j + 1} > 1.
 \]
-Thus $(1 + k^{-1})^{k + 1/2} > e$ and $r_{k+1} < r_k$. At $k = 3$, $r_3 < e \iff 2 e^2 < 9\sqrt{3} \iff 4 e^4 < 243$, which holds strictly since $4 (27183/10000)^4 < 218.4 < 243$.
+Thus $(1 + k^{-1})^{k + 1/2} > e$ and $\kappa_{k+1} < \kappa_k$. At $k = 3$, $\kappa_3 < e \iff 2 e^2 < 9\sqrt{3} \iff 4 e^4 < 243$, which holds strictly since $4 (27183/10000)^4 < 219 < 243$.
 \end{proof}
 
 \begin{proposition}[Regime 1 and two-sided near-$1^+$ expansion]\label{prop:regime1}
@@ -531,11 +531,11 @@ For every real $M \in (1, e^{3/50}]$, one has $G(M) < e\, M(M - 1)$. Moreover, t
 \begin{proof}
 Set $t := \ln M \in (0, 3/50]$, so $M = e^t$. We bound $g_1(M)$, $g_2(M)$, and $\sum_{k=3}^{\infty} g_k(M)$ separately by explicit integer choices of $m$ in \eqref{eq:banach-power}, and establish the corresponding lower bounds for $g_1(M)$ and $g_2(M)$.
 
-\emph{Term $k = 1$.} Let $m_1 := \lfloor 1/t + 1/2 \rfloor$ be the integer closest to $1/t$; since $t \le 3/50$, $m_1 \ge 17$. Write $m_1 = 1/t + \rho$ with $\abs{\rho} \le 1/2$, and set $u := \rho t \in [-t/2, t/2] \subseteq [-3/100, 3/100]$. Then
+\emph{Term $k = 1$.} Let $m_1 := \lfloor 1/t + 1/2 \rfloor$ be the integer closest to $1/t$; since $t \le 3/50$, $m_1 \ge 17$. Write $m_1 = 1/t + \rho$ with $\abs{\rho} \le 1/2$, and set $\xi := \rho t \in [-t/2, t/2] \subseteq [-3/100, 3/100]$. Then
 \[
-g_1(M) \le \frac{M^{m_1}}{m_1} = \frac{e^{1 + u}}{(1 + u)/t} = e t \cdot \frac{e^u}{1 + u}.
+g_1(M) \le \frac{M^{m_1}}{m_1} = \frac{e^{1 + \xi}}{(1 + \xi)/t} = e t \cdot \frac{e^\xi}{1 + \xi}.
 \]
-Consider $h(u) := u^2 - u + \ln(1 + u)$ on $[-1/2, 1/2]$. We have $h(0) = 0$ and $h'(u) = 2u - 1 + (1 + u)^{-1} = u(2u + 1)/(1 + u)$, which shares the sign of $u$ on $[-1/2, 1/2]$. Thus $h(u) \ge 0$ for all $u \in [-1/2, 1/2]$, giving $e^u / (1 + u) \le e^{u^2} \le e^{t^2/4}$. Conversely, since $e^y \ge e y$ for all $y > 0$ (with equality at $y = 1$), every integer $m \ge 1$ satisfies $M^m / m = t \cdot (e^{tm}/(tm)) \ge e t$. Hence
+Consider $h(\xi) := \xi^2 - \xi + \ln(1 + \xi)$ on $[-1/2, 1/2]$. We have $h(0) = 0$ and $h'(\xi) = 2\xi - 1 + (1 + \xi)^{-1} = \xi(2\xi + 1)/(1 + \xi)$, which shares the sign of $\xi$ on $[-1/2, 1/2]$. Thus $h(\xi) \ge 0$ for all $\xi \in [-1/2, 1/2]$, giving $e^\xi / (1 + \xi) \le e^{\xi^2} \le e^{t^2/4}$. Conversely, since $e^y \ge e y$ for all $y > 0$ (with equality at $y = 1$), every integer $m \ge 1$ satisfies $M^m / m = t \cdot (e^{tm}/(tm)) \ge e t$. Hence
 \begin{equation}\label{eq:r1-k1}
 e t \le g_1(M) \le e t\, e^{t^2/4}.
 \end{equation}
@@ -553,7 +553,7 @@ Taking the infimum over $m \ge 1$ gives the two-sided enclosure
 \[
 \binom{k + m_k - 1}{m_k - 1} = \frac{1}{k!} \prod_{j=0}^{k-1} (m_k + j) \ge \frac{m_k^k}{k!} \ge \frac{k^k}{k!\, t^k}.
 \]
-Applying Lemma~\ref{lem:rk-mono} and $\sqrt{k} \le k/\sqrt{3}$ for all $k \ge 3$, we obtain $g_k(M) \le M r_k \sqrt{k}\, t^k < M (e/\sqrt{3}) k t^k$, and summing over $k \ge 3$ gives
+Applying Lemma~\ref{lem:rk-mono} and $\sqrt{k} \le k/\sqrt{3}$ for all $k \ge 3$, we obtain $g_k(M) \le M \kappa_k \sqrt{k}\, t^k < M (e/\sqrt{3}) k t^k$, and summing over $k \ge 3$ gives
 \begin{equation}\label{eq:r1-tail}
 0 \le \sum_{k=3}^{\infty} g_k(M) < M \frac{e}{\sqrt{3}} \sum_{k=3}^{\infty} k t^k = M \frac{e}{\sqrt{3}} \cdot \frac{t^3 (3 - 2t)}{(1 - t)^2}.
 \end{equation}
@@ -574,11 +574,11 @@ Therefore the difference between the right-hand side and left-hand side of \eqre
 \left(\frac{3 - e}{2}\right) t - \left(\frac{1}{3} + \frac{3e}{10} + \frac{21}{10} - \frac{7}{6}\right) t^2
 = \left(\frac{3 - e}{2}\right) t - \left(\frac{3e}{10} + \frac{19}{15}\right) t^2.
 \]
-Evaluating at $t \le 3/50$ with the crude hand bound $e < 27183/10000$ gives
+Evaluating at $t \le 3/50$ with the hand bound $e < 27183/10000$ gives
 \[
 \frac{3 - e}{2} - \left(\frac{3e}{10} + \frac{19}{15}\right) t > 0.14085 - 2.0822 \times 0.06 = 0.015918 > 0
 \]
-(and with the tighter rational enclosure $e < e_{\mathrm{hi}}$ of \eqref{eq:e-bounds}, Check~4 of \nolinkurl{verify/verify_zero_float.py} certifies the exact margin $> 0.015930$). This proves $G(M) < e M(M - 1)$ for all $M \in (1, e^{3/50}]$.
+(and with the tighter rational enclosure $e < e_{\mathrm{hi}}$ of \eqref{eq:e-bounds}, Check~4 of \nolinkurl{verify/verify_zero_float.py} certifies the exact margin $> 0.015929$). This proves $G(M) < e M(M - 1)$ for all $M \in (1, e^{3/50}]$.
 
 Finally, for the two-sided asymptotic expansion \eqref{eq:G-near-1} as $\varepsilon = M - 1 \to 0^+$, set $t = \ln(1 + \varepsilon) = \varepsilon - \varepsilon^2/2 + O(\varepsilon^3)$. By the two-sided bounds \eqref{eq:r1-k1}, \eqref{eq:r1-k2}, and \eqref{eq:r1-tail}, we have $g_1(e^t) = e t (1 + O(t^2))$, $g_2(e^t) = (e^2/2) t^2 (1 + O(t))$, and $\sum_{k=3}^{\infty} g_k(e^t) = O(t^3)$. Substituting $t = \varepsilon - \varepsilon^2/2 + O(\varepsilon^3)$ yields
 \[
@@ -599,31 +599,31 @@ For every real $M \in [53/50, 8]$, one has $G(M) < e\, M(M - 1)$.
 \end{proposition}
 
 \begin{proof}
-For every $k \ge 1$ and $m \ge 1$, the map $M \mapsto \tau_{k, m}(M) = M^m / \binom{k + m - 1}{m - 1}$ is strictly increasing on $(1, \infty)$. Taking the infimum over $m \ge 1$ and summing over $k \ge 1$, the function $G(M)$ is nondecreasing on $(1, \infty)$, and $M(M - 1)$ is strictly increasing on $(1, \infty)$. Therefore, on any rational subinterval $[\ell, r] \subset (1, \infty)$ and for every $M \in [\ell, r]$,
+For every $k \ge 1$ and $m \ge 1$, the map $M \mapsto \tau_{k, m}(M) = M^m / \binom{k + m - 1}{m - 1}$ is strictly increasing on $(1, \infty)$. Taking the infimum over $m \ge 1$ and summing over $k \ge 1$, the function $G(M)$ is nondecreasing on $(1, \infty)$, and $M(M - 1)$ is strictly increasing on $(1, \infty)$. Therefore, on any rational subinterval $[\ell, u] \subset (1, \infty)$ and for every $M \in [\ell, u]$,
 \begin{equation}\label{eq:mono-enclosure}
-\frac{G(M)}{M(M - 1)} \le \frac{G(r)}{\ell(\ell - 1)}.
+\frac{G(M)}{M(M - 1)} \le \frac{G(u)}{\ell(\ell - 1)}.
 \end{equation}
-Furthermore, for any integer cutoff $K \ge 1$ and any integer $m_{\mathrm{tail}} \ge 3$, bounding each term $g_k(r)$ for $k \ge K + 1$ by $\tau_{k, m_{\mathrm{tail}}}(r)$ and applying Lemma~\ref{lem:telescoping} \eqref{eq:telescoping-tail} yields the exact rational upper bound
+Furthermore, for any integer cutoff $K \ge 1$ and any integer $m_{\mathrm{tail}} \ge 3$, bounding each term $g_k(u)$ for $k \ge K + 1$ by $\tau_{k, m_{\mathrm{tail}}}(u)$ and applying Lemma~\ref{lem:telescoping} \eqref{eq:telescoping-tail} yields the exact rational upper bound
 \begin{equation}\label{eq:G-upper-Q}
-G(r) \le G_{\mathrm{upper}}(r; K, m_{\mathrm{tail}})
-:= \sum_{k=1}^{K} \min\!\big(\tau_{k, m_k}(r),\, \tau_{k, \max(1, m_k - 1)}(r)\big)
-+ r^{m_{\mathrm{tail}}} \frac{m_{\mathrm{tail}} - 1}{m_{\mathrm{tail}} - 2} \cdot \frac{1}{\binom{K + m_{\mathrm{tail}} - 1}{m_{\mathrm{tail}} - 2}} \in \Q,
+G(u) \le G_{\mathrm{upper}}(u; K, m_{\mathrm{tail}})
+:= \sum_{k=1}^{K} \min\!\big(\tau_{k, m_k}(u),\, \tau_{k, \max(1, m_k - 1)}(u)\big)
++ u^{m_{\mathrm{tail}}} \frac{m_{\mathrm{tail}} - 1}{m_{\mathrm{tail}} - 2} \cdot \frac{1}{\binom{K + m_{\mathrm{tail}} - 1}{m_{\mathrm{tail}} - 2}} \in \Q,
 \end{equation}
-where $m_k := \lfloor k/(r - 1) \rfloor + 1$. Thus the purely rational inequality
+where $m_k := \lfloor k/(u - 1) \rfloor + 1$. Thus the purely rational inequality
 \begin{equation}\label{eq:cert-step}
-G_{\mathrm{upper}}(r; K, m_{\mathrm{tail}}) < e_{\mathrm{lo}}\, \ell(\ell - 1)
+G_{\mathrm{upper}}(u; K, m_{\mathrm{tail}}) < e_{\mathrm{lo}}\, \ell(\ell - 1)
 \end{equation}
-implies $G(M) < e\, M(M - 1)$ for every real $M \in [\ell, r]$.
+implies $G(M) < e\, M(M - 1)$ for every real $M \in [\ell, u]$.
 
-We apply the following deterministic bisection rule in exact $\Q$ arithmetic: initialize a stack with the seven seed intervals formed by the nodes $53/50, 11/10, 6/5, 3/2, 2, 3, 5, 8$; for any interval $[\ell, r]$, set $K(r) := \max(35, 12\lceil r \rceil + 20)$ and $m_{\mathrm{tail}}(r) := 20$ if $r \ge 2$ and $m_{\mathrm{tail}}(r) := 30$ if $r < 2$; if \eqref{eq:cert-step} holds strictly, accept $[\ell, r]$ as a certified leaf, and otherwise bisect $[\ell, r]$ at $(\ell + r)/2$ into $[\ell, (\ell + r)/2]$ and $[(\ell + r)/2, r]$ until every leaf satisfies \eqref{eq:cert-step}.
+We apply the following deterministic bisection rule in exact $\Q$ arithmetic: initialize a stack with the seven seed intervals formed by the nodes $53/50, 11/10, 6/5, 3/2, 2, 3, 5, 8$; for any interval $[\ell, u]$, set $K(u) := 12\lceil u \rceil + 20$ (note that the verifier's formula $\max(35, 12\lceil u \rceil + 20)$ simplifies to $12\lceil u \rceil + 20$ on $[53/50, 8]$ since $\lceil u \rceil \ge 2$) and $m_{\mathrm{tail}}(u) := 20$ if $u \ge 2$ and $m_{\mathrm{tail}}(u) := 30$ if $u < 2$; if \eqref{eq:cert-step} holds strictly, accept $[\ell, u]$ as a certified leaf, and otherwise bisect $[\ell, u]$ at $(\ell + u)/2$ into $[\ell, (\ell + u)/2]$ and $[(\ell + u)/2, u]$ until every leaf satisfies \eqref{eq:cert-step}.
 
-This procedure terminates with $253$ contiguous exact rational leaves $[\ell_i, r_i]$ covering $[53/50, 8]$ without gaps or overlaps, which group into $21$ uniform-step arithmetic blocks completely listed in Appendix~\ref{app:regime2} (Table~\ref{tab:regime2-blocks}) and archived verbatim as \nolinkurl{verify/regime2_certificate.json}, whose SHA-256 digest is
+This procedure terminates with $253$ contiguous exact rational leaves $[\ell_i, u_i]$ covering $[53/50, 8]$ without gaps or overlaps, which group into $21$ uniform-step arithmetic blocks completely listed in Appendix~\ref{app:regime2} (Table~\ref{tab:regime2-blocks}) and archived verbatim as \nolinkurl{verify/regime2_certificate.json}, whose SHA-256 digest is
 \begin{center}
 \texttt{\footnotesize 44508a2c05aa7f61babbc319d92c4fff02a0335acdd5b5f97c5df54d5bab6b74}.
 \end{center}
 On every one of the $253$ leaves, \nolinkurl{verify/verify_zero_float.py} (Check~5) certifies \eqref{eq:cert-step} in exact $\Q$ arithmetic with minimum normalized margin
 \[
-\min_{1 \le i \le 253} \frac{e_{\mathrm{lo}}\, \ell_i(\ell_i - 1) - G_{\mathrm{upper}}(r_i; K_i, m_{\mathrm{tail}, i})}{\ell_i(\ell_i - 1)} > 2.29 \times 10^{-4}. \qedhere
+\min_{1 \le i \le 253} \frac{e_{\mathrm{lo}}\, \ell_i(\ell_i - 1) - G_{\mathrm{upper}}(u_i; K_i, m_{\mathrm{tail}, i})}{\ell_i(\ell_i - 1)} > 2.29 \times 10^{-4}. \qedhere
 \]
 \end{proof}
 
@@ -692,51 +692,51 @@ Putting $1$, $\beta_2(M)$ (strictly decreasing in $M$), $\sum_{m=3}^{20} \beta_m
 \end{equation}
 Using $\ln(15/7) = 2\operatorname{artanh}(4/11)$ (with $\abs{4/11} < 1$) and truncating the $\operatorname{artanh}$ series at $12$ terms with the exact geometric remainder bound $(4/11)^{25} / (25(1 - 16/121))$, exact rational evaluation in \nolinkurl{verify/verify_zero_float.py} (Check~6) proves
 \[
-U_{\mathrm{large}}(8) < 2.647501 < 2.718281 < e_{\mathrm{lo}} < e,
+U_{\mathrm{large}}(8) < 2.6476 < 2.7182 < e_{\mathrm{lo}} < e,
 \]
-with strict margin $e_{\mathrm{lo}} - U_{\mathrm{large}}(8) > 0.07078$. This completes the proof of $G(M) < e M(M - 1)$ for all $M \ge 8$.
+with strict margin $e_{\mathrm{lo}} - U_{\mathrm{large}}(8) > 0.0707$. This completes the proof of $G(M) < e M(M - 1)$ for all $M \ge 8$.
 
 Finally, for the limit $M \to \infty$ ($x \to 0^+$), letting $H_n := \sum_{j=1}^{n} 1/j$ denote the $n$-th harmonic number, we have $S_1(M)/(M(M - 1)) = \lfloor M - 1 \rfloor/(M - 1) \to 1$, $S_2(M)/(M(M - 1)) = (M/(M - 1))(H_{\lfloor 2(M - 1) \rfloor + 1} - H_{\lfloor M - 1 \rfloor + 1}) \to \ln 2$, and for each fixed $m \ge 3$, \eqref{eq:Sm-exact} gives
 \[
 \lim_{M \to \infty} \frac{S_m(M)}{M(M - 1)} = \frac{(m - 1)!}{m - 2}\left(\frac{1}{(m - 1)^{m - 2}} - \frac{1}{m^{m - 2}}\right).
 \]
-Since $0 \le S_m(M)/(M(M - 1)) \le \beta_m(1/8)$ for all $M \ge 8$ and $\sum_{m=3}^{\infty} \beta_m(1/8) < \infty$ by \eqref{eq:tail-etam}, the Weierstrass $M$-test (dominated convergence for series) yields $\lim_{M \to \infty} G(M)/(M(M - 1)) = C_*$.
+Since $0 \le S_m(M)/(M(M - 1)) \le \beta_m(1/8)$ for all $M \ge 8$ and $\sum_{m=3}^{\infty} \beta_m(1/8) < \infty$ by \eqref{eq:tail-etam}, dominated convergence for series yields $\lim_{M \to \infty} G(M)/(M(M - 1)) = C_*$.
 \end{proof}
 
 \subsection{Exact Resolvent Computation on the Glickfeld Extremal Space \texorpdfstring{$\mathcal{E}$}{E} and Proof of Theorem~\ref{thm:banach-e}}
 
-The two-dimensional complex Banach space $\mathcal{E} = (\C^2, \norm{\cdot}_{\mathcal{E}})$ below is the classical extremal space for the Bohnenblust-Karlin constant $1/e$ introduced in the numerical-range literature \cite{Glickfeld1970,CrabbDuncanMcGregor1972,BonsallDuncan1971}. Here we compute the exact exterior resolvent norm of the nilpotent shift $T_t(a, b) = (t b, 0)$ on $\mathcal{E}$ for every $t \in (0, 1]$.
+The two-dimensional complex Banach space $\mathcal{E} = (\C^2, \norm{\cdot}_{\mathcal{E}})$ below is the classical space extremal for the Bohnenblust-Karlin constant $1/e$ introduced in the numerical-range literature \cite{Glickfeld1970,CrabbDuncanMcGregor1972,BonsallDuncan1971}. Here we compute the exact exterior resolvent norm of the nilpotent shift $N_t(a, b) = (t b, 0)$ on $\mathcal{E}$ for every $t \in (0, 1]$.
 
-\begin{proposition}[Exact norm and resolvent of $T_t$ on $\mathcal{E}$]\label{prop:E-space}
+\begin{proposition}[Exact norm and resolvent of $N_t$ on $\mathcal{E}$]\label{prop:E-space}
 Define $\norm{(a, b)}_{\mathcal{E}} := \sup_{z \in \C} \abs{a + b z} e^{-\abs{z}}$ on $\C^2$. Then:
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
 \item $\norm{\cdot}_{\mathcal{E}}$ is a norm on $\C^2$ satisfying the closed-form formula \eqref{eq:E-norm}.
-\item For the nilpotent shift $T_t(a, b) := (t b, 0)$ with $t \in (0, 1]$, one has $\sigma(T_t) = \{0\}$, $\norm{T_t}_{\mathcal{E} \to \mathcal{E}} = e t$, and $M(T_t) = e^t$. In particular, whenever $t = 1/m$ ($m \in \N_{\ge 1}$), $g_1(e^{1/m}) = e/m = \norm{T_{1/m}}_{\mathcal{E} \to \mathcal{E}}$, so \eqref{eq:banach-power} at $k = 1$ is attained on $\mathcal{E}$ at $M = e^{1/m}$.
+\item For the nilpotent shift $N_t(a, b) := (t b, 0)$ with $t \in (0, 1]$, one has $\sigma(N_t) = \{0\}$, $\norm{N_t}_{\mathcal{E} \to \mathcal{E}} = e t$, and $M(N_t) = e^t$. In particular, whenever $t = 1/m$ ($m \in \N_{\ge 1}$), $g_1(e^{1/m}) = e/m = \norm{N_{1/m}}_{\mathcal{E} \to \mathcal{E}}$, so \eqref{eq:banach-power} at $k = 1$ is attained on $\mathcal{E}$ at $M = e^{1/m}$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-For (a), finiteness, positive homogeneity, and the triangle inequality are immediate from the supremum over $z \in \C$ of the seminorms $(a, b) \mapsto \abs{a + b z} e^{-\abs{z}}$; if $\norm{(a, b)}_{\mathcal{E}} = 0$, then $a + b z = 0$ for all $z \in \C$, so $a = b = 0$. To derive \eqref{eq:E-norm}, fix $(a, b) \in \C^2$ and set $A := \abs{a}$, $B := \abs{b}$. For fixed $r = \abs{z} \ge 0$, maximizing $\abs{a + b z}$ over $\abs{z} = r$ aligns the phase of $b z$ with $a$, yielding $\max_{\abs{z} = r} \abs{a + b z} = A + B r$. Thus $\norm{(a, b)}_{\mathcal{E}} = \sup_{r \ge 0} (A + B r) e^{-r}$. Differentiating $\phi(r) := (A + B r) e^{-r}$ gives $\phi'(r) = (B - A - B r) e^{-r}$. If $B \le A$, then $\phi'(r) \le 0$ for all $r \ge 0$, so the supremum is $\phi(0) = A$. If $B > A$, the unique critical point is $r_* = 1 - A/B > 0$, giving $\phi(r_*) = B e^{A/B - 1}$.
+For (a), finiteness, positive homogeneity, and the triangle inequality are immediate from the supremum over $z \in \C$ of the seminorms $(a, b) \mapsto \abs{a + b z} e^{-\abs{z}}$; if $\norm{(a, b)}_{\mathcal{E}} = 0$, then $a + b z = 0$ for all $z \in \C$, so $a = b = 0$. To derive \eqref{eq:E-norm}, fix $(a, b) \in \C^2$ and set $A := \abs{a}$, $B := \abs{b}$. For fixed $\varrho = \abs{z} \ge 0$, maximizing $\abs{a + b z}$ over $\abs{z} = \varrho$ aligns the phase of $b z$ with $a$, yielding $\max_{\abs{z} = \varrho} \abs{a + b z} = A + B \varrho$. Thus $\norm{(a, b)}_{\mathcal{E}} = \sup_{\varrho \ge 0} (A + B \varrho) e^{-\varrho}$. Differentiating $\phi(\varrho) := (A + B \varrho) e^{-\varrho}$ gives $\phi'(\varrho) = (B - A - B \varrho) e^{-\varrho}$. If $B \le A$, then $\phi'(\varrho) \le 0$ for all $\varrho \ge 0$, so the supremum is $\phi(0) = A$. If $B > A$, the unique critical point is $\varrho_* = 1 - A/B > 0$, giving $\phi(\varrho_*) = B e^{A/B - 1}$.
 
-For (b), clearly $T_t^2 = 0$, so $\sigma(T_t) = \{0\} \subset \D$ and $\sum_{j=1}^{\infty} \norm{T_t^j}_{\mathcal{E} \to \mathcal{E}} = \norm{T_t}_{\mathcal{E} \to \mathcal{E}}$. Let $(a, b) \in \C^2$ with $b \neq 0$, and note $\norm{T_t(a, b)}_{\mathcal{E}} = \norm{(t b, 0)}_{\mathcal{E}} = t \abs{b}$. If $\abs{b} \le \abs{a}$, then $\norm{T_t(a, b)}_{\mathcal{E}} = t \abs{b} \le t \abs{a} < e t \norm{(a, b)}_{\mathcal{E}}$. If $\abs{b} > \abs{a}$, then
+For (b), clearly $N_t^2 = 0$, so $\sigma(N_t) = \{0\} \subset \D$ and $\sum_{j=1}^{\infty} \norm{N_t^j}_{\mathcal{E} \to \mathcal{E}} = \norm{N_t}_{\mathcal{E} \to \mathcal{E}}$. Let $(a, b) \in \C^2$ with $b \neq 0$, and note $\norm{N_t(a, b)}_{\mathcal{E}} = \norm{(t b, 0)}_{\mathcal{E}} = t \abs{b}$. If $\abs{b} \le \abs{a}$, then $\norm{N_t(a, b)}_{\mathcal{E}} = t \abs{b} \le t \abs{a} < e t \norm{(a, b)}_{\mathcal{E}}$. If $\abs{b} > \abs{a}$, then
 \[
-\frac{\norm{T_t(a, b)}_{\mathcal{E}}}{\norm{(a, b)}_{\mathcal{E}}} = \frac{t \abs{b}}{\abs{b} e^{\abs{a}/\abs{b} - 1}} = e t\, e^{-\abs{a}/\abs{b}} \le e t,
+\frac{\norm{N_t(a, b)}_{\mathcal{E}}}{\norm{(a, b)}_{\mathcal{E}}} = \frac{t \abs{b}}{\abs{b} e^{\abs{a}/\abs{b} - 1}} = e t\, e^{-\abs{a}/\abs{b}} \le e t,
 \]
-with equality at $(a, b) = (0, 1)$. Hence $\norm{T_t}_{\mathcal{E} \to \mathcal{E}} = e t$.
+with equality at $(a, b) = (0, 1)$. Hence $\norm{N_t}_{\mathcal{E} \to \mathcal{E}} = e t$.
 
-To compute $M(T_t)$, note that for every $w \in \overline{\D}$, $(I - w T_t)^{-1}(a, b) = (I + w T_t)(a, b) = (a + w t b, b)$. Using the reverse triangle inequality $\abs{\zeta - w t} \ge \abs{\zeta} - \abs{w} t \ge \abs{\zeta} - t$, we obtain
+To compute $M(N_t)$, note that for every $w \in \overline{\D}$, $(I - w N_t)^{-1}(a, b) = (I + w N_t)(a, b) = (a + w t b, b)$. Using the reverse triangle inequality $\abs{\zeta - w t} \ge \abs{\zeta} - \abs{w} t \ge \abs{\zeta} - t$, we obtain
 \begin{align*}
-\norm{(I - w T_t)^{-1}(a, b)}_{\mathcal{E}}
+\norm{(I - w N_t)^{-1}(a, b)}_{\mathcal{E}}
 &= \sup_{z \in \C} \abs{a + b(z + w t)} e^{-\abs{z}}
 = \sup_{\zeta \in \C} \abs{a + b \zeta} e^{-\abs{\zeta - w t}} \\
 &\le e^t \sup_{\zeta \in \C} \abs{a + b \zeta} e^{-\abs{\zeta}}
 = e^t \norm{(a, b)}_{\mathcal{E}}.
 \end{align*}
-By Lemma~\ref{lem:prelim}(a), $M(T_t) \le e^t$. Conversely, at $w = 1$ and $(a, b) = (0, 1)$, since $0 < t \le 1$, formula \eqref{eq:E-norm} yields $\norm{(t, 1)}_{\mathcal{E}} = e^{t - 1} = e^t \cdot e^{-1} = e^t \norm{(0, 1)}_{\mathcal{E}}$, so $M(T_t) = e^t$. Finally, if $t = 1/m$ ($m \in \N_{\ge 1}$), then $e/m = \norm{T_{1/m}}_{\mathcal{E} \to \mathcal{E}} \le g_1(e^{1/m}) \le (e^{1/m})^m / m = e/m$, so equality holds.
+By Lemma~\ref{lem:prelim}(a), $M(N_t) \le e^t$. Conversely, at $w = 1$ and $(a, b) = (0, 1)$, since $0 < t \le 1$, formula \eqref{eq:E-norm} yields $\norm{(t, 1)}_{\mathcal{E}} = e^{t - 1} = e^t \cdot e^{-1} = e^t \norm{(0, 1)}_{\mathcal{E}}$, so $M(N_t) = e^t$. Finally, if $t = 1/m$ ($m \in \N_{\ge 1}$), then $e/m = \norm{N_{1/m}}_{\mathcal{E} \to \mathcal{E}} \le g_1(e^{1/m}) \le (e^{1/m})^m / m = e/m$, so equality holds.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:banach-e}]
-Inequality \eqref{eq:banach-power} is Proposition~\ref{prop:m-fold}. Part (a) follows by combining Propositions~\ref{prop:regime1}, \ref{prop:regime2}, and \ref{prop:regime3}. Part (b) combines Lemma~\ref{lem:G2}, Proposition~\ref{prop:regime1}, and Proposition~\ref{prop:regime3}. Part (c) is Proposition~\ref{prop:E-space}, and taking $t \to 0^+$ in \eqref{eq:E-limit} gives $C_{\mathrm{Ban}} \ge e$, while part (a) gives $C_{\mathrm{Ban}} \le e$, hence $C_{\mathrm{Ban}} = e$. Finally, $1 = C_{\mathrm{Hilb}}^{\infty} \le C_{\mathrm{Ban}}^{\infty} \le \lim_{M \to \infty} G(M)/(M(M-1)) = C_*$ establishes part (d).
+Inequality \eqref{eq:banach-power} is Proposition~\ref{prop:m-fold} (which applies to every $T \in \BX$ with $M(T) \le M$, including $T = 0$). Part (a) follows by combining Propositions~\ref{prop:regime1}, \ref{prop:regime2}, and \ref{prop:regime3}. Part (b) combines Lemma~\ref{lem:G2}, Proposition~\ref{prop:regime1}, and Proposition~\ref{prop:regime3}. Part (c) is Proposition~\ref{prop:E-space}, and taking $t \to 0^+$ in \eqref{eq:E-limit} gives $C_{\mathrm{Ban}} \ge e$, while part (a) gives $\Phi_{\mathrm{Ban}}(M) \le G(M) < e M(M - 1)$ for all $M > 1$ and hence $C_{\mathrm{Ban}} \le e$, proving $C_{\mathrm{Ban}} = e$. Finally, $1 = C_{\mathrm{Hilb}}^{\infty} \le C_{\mathrm{Ban}}^{\infty} \le \lim_{M \to \infty} G(M)/(M(M-1)) = C_*$ establishes part (d).
 \end{proof}
 
 \section{Numerical-Index Lower Bound, \texorpdfstring{$\ell_p$}{lp} Geometry, and Dimensional Hierarchy}\label{sec:num-index}
@@ -746,12 +746,12 @@ Let $X$ be a complex Banach space, and denote by $\Pi(X) := \{ (x, \varphi) \in 
 V(T) := \{ \varphi(T x) : (x, \varphi) \in \Pi(X) \}, \qquad
 v(T) := \sup_{(x, \varphi) \in \Pi(X)} \abs{\varphi(T x)},
 \]
-and the numerical index of $X$ is $n(X) := \inf \{ v(T) : T \in \BX,\; \norm{T} = 1 \}$. By the Bohnenblust-Karlin theorem \cite{BohnenblustKarlin1955}, $1/e \le n(X) \le 1$ for every complex Banach space $X$, and in particular $v(T) > 0$ whenever $T \neq 0$.
+and the numerical index of $X$ is $n(X) := \inf \{ v(T) : T \in \BX,\; \norm{T} = 1 \}$. By the Bohnenblust-Karlin Banach-algebra inequality $\norm{a} \le e\, v(a)$ \cite{BohnenblustKarlin1955} (cast in terms of the numerical index in \cite{DuncanMcGregorPryceWhite1970}, with sharpness in dimension two due to Glickfeld \cite{Glickfeld1970}), one has $1/e \le n(X) \le 1$ for every complex Banach space $X$, and in particular $v(T) > 0$ whenever $T \neq 0$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:num-index}]
 For (a), if $\dim X = 1$, then $T = \lambda I$ for some $\lambda \in \D$, so $M(T) = (1 - \abs{\lambda})^{-1}$, $\abs{\lambda} = 1 - M^{-1}$, and $\sum_{j=1}^{\infty} \norm{T^j} = \abs{\lambda}/(1 - \abs{\lambda}) = M - 1$. Thus $\Phi_X(M) = M - 1$, $C(X) = \sup_{M > 1} 1/M = 1$, and $C^{\infty}(X) = \lim_{M \to \infty} 1/M = 0$.
 
-For (b), fix any $T \in \BX$ with $\norm{T} = 1$, and consider $S_\tau := \tau T$ for $\tau \in (0, 1/2)$. Then $\sigma(S_\tau) \subset \D$, $M(S_\tau) > 1$ by Lemma~\ref{lem:prelim}(c), and $\sum_{j=1}^{\infty} \norm{S_\tau^j} \ge \norm{S_\tau} = \tau$. We compute the first-order expansion of $M(S_\tau)$ as $\tau \to 0^+$. By convexity of the operator norm, for every fixed $w \in \partial \D$, the difference quotient
+For (b), fix any $T \in \BX$ with $\norm{T} = 1$, and consider $A_\tau := \tau T$ for $\tau \in (0, 1/2)$. Then $\sigma(A_\tau) \subset \D$, $M(A_\tau) > 1$ by Lemma~\ref{lem:prelim}(c), and $\sum_{j=1}^{\infty} \norm{A_\tau^j} \ge \norm{A_\tau} = \tau$. We compute the first-order expansion of $M(A_\tau)$ as $\tau \to 0^+$. By convexity of the operator norm, for every fixed $w \in \partial \D$, the difference quotient
 \[
 q_\tau(w) := \frac{\norm{I + \tau w T} - 1}{\tau}
 \]
@@ -773,21 +773,25 @@ Furthermore, for every $w \in \partial \D$ and $\tau \in (0, 1/2)$, the Neumann 
 \le \sum_{j=2}^{\infty} \tau^j \norm{T}^j
 = \frac{\tau^2}{1 - \tau} \le 2 \tau^2.
 \]
-Taking suprema over $\abs{w} = 1$ and using Lemma~\ref{lem:prelim}(a) yields $M(S_\tau) = 1 + \tau v(T) + o(\tau)$ as $\tau \to 0^+$. Since $v(T) \ge 1/e > 0$,
+Taking suprema over $\abs{w} = 1$ and using Lemma~\ref{lem:prelim}(a) yields $M(A_\tau) = 1 + \tau v(T) + o(\tau)$ as $\tau \to 0^+$. Since $v(T) \ge 1/e > 0$,
 \[
-C(X) \ge \liminf_{\tau \to 0^+} \frac{\sum_{j=1}^{\infty} \norm{S_\tau^j}}{M(S_\tau)(M(S_\tau) - 1)}
+C(X) \ge \liminf_{\tau \to 0^+} \frac{\sum_{j=1}^{\infty} \norm{A_\tau^j}}{M(A_\tau)(M(A_\tau) - 1)}
 \ge \lim_{\tau \to 0^+} \frac{\tau}{(1 + \tau v(T) + o(\tau))(\tau v(T) + o(\tau))}
 = \frac{1}{v(T)}.
 \]
 Taking the supremum over all $T \in \BX$ with $\norm{T} = 1$ proves \eqref{eq:C-ge-1-over-n}.
 
-For (c), consider the shift $E_{12}(x_1, x_2) = (x_2, 0)$ on $\ell_p^2$ ($1 < p < \infty$), embedded as $\widetilde{E}_{12} := E_{12} \oplus 0$ on $\ell_p^d$ ($d \ge 2$). Clearly $\norm{\widetilde{E}_{12}}_{p \to p} = 1$. For any $(x, \varphi) \in \Pi(\ell_p^d)$, H\"older equality forces $\varphi_j = \abs{x_j}^{p-2} \bar{x}_j$ (with $\varphi_j = 0$ if $x_j = 0$) and $\sum_{j=1}^{d} \abs{x_j}^p = 1$. Setting $s := (\abs{x_1}^p + \abs{x_2}^p)^{1/p} \in [0, 1]$ and writing $\abs{x_1}^p = s^p u$, $\abs{x_2}^p = s^p(1 - u)$ with $u \in [0, 1]$ gives
+For (c), consider the shift $E_{12}(x_1, x_2) = (x_2, 0)$ on $\ell_p^2$ ($1 < p < \infty$), embedded as $\widetilde{E}_{12} := E_{12} \oplus 0$ on $\ell_p^d$ ($d \ge 2$). Clearly $\norm{\widetilde{E}_{12}}_{p \to p} = 1$. For any $(x, \varphi) \in \Pi(\ell_p^d)$, H\"older equality forces $\varphi_j = \abs{x_j}^{p-2} \bar{x}_j$ (with $\varphi_j = 0$ if $x_j = 0$) and $\sum_{j=1}^{d} \abs{x_j}^p = 1$. Setting $s := (\abs{x_1}^p + \abs{x_2}^p)^{1/p} \in [0, 1]$ and writing $\abs{x_1}^p = s^p \eta$, $\abs{x_2}^p = s^p(1 - \eta)$ with $\eta \in [0, 1]$ gives
 \[
-\abs{\varphi(\widetilde{E}_{12} x)} = \abs{\varphi_1 x_2} = \abs{x_1}^{p-1}\abs{x_2} = s^p u^{1 - 1/p}(1 - u)^{1/p} \le u^{1 - 1/p}(1 - u)^{1/p},
+\abs{\varphi(\widetilde{E}_{12} x)} = \abs{\varphi_1 x_2} = \abs{x_1}^{p-1}\abs{x_2} = s^p \eta^{1 - 1/p}(1 - \eta)^{1/p} \le \eta^{1 - 1/p}(1 - \eta)^{1/p},
 \]
-with equality attained when $x_3 = \cdots = x_d = 0$ (so $s = 1$). Hence $v_{\ell_p^d}(\widetilde{E}_{12}) = v_{\ell_p^2}(E_{12}) = \sup_{u \in [0, 1]} u^{1 - 1/p}(1 - u)^{1/p}$. Maximizing $u^{1 - 1/p}(1 - u)^{1/p}$ on $[0, 1]$ yields the unique maximizer $u = 1 - 1/p$, giving $v_{\ell_p^d}(\widetilde{E}_{12}) = (p - 1)^{1 - 1/p} / p$. Applying \eqref{eq:C-ge-1-over-n} yields \eqref{eq:lp-lower}.
+with equality attained when $x_3 = \cdots = x_d = 0$ (so $s = 1$). Hence $v_{\ell_p^d}(\widetilde{E}_{12}) = v_{\ell_p^2}(E_{12}) = \sup_{\eta \in [0, 1]} \eta^{1 - 1/p}(1 - \eta)^{1/p}$. Maximizing $\eta^{1 - 1/p}(1 - \eta)^{1/p}$ on $[0, 1]$ yields the unique maximizer $\eta = 1 - 1/p$, giving $v_{\ell_p^d}(\widetilde{E}_{12}) = (p - 1)^{1 - 1/p} / p$. Setting $\theta_p := 1/p \in (0, 1)$, we have
+\[
+\ln\!\left(\frac{p}{(p - 1)^{1 - 1/p}}\right) = -\theta_p \ln \theta_p - (1 - \theta_p)\ln(1 - \theta_p) =: h_{\mathrm{bin}}(\theta_p).
+\]
+Since $h_{\mathrm{bin}}''(\theta_p) = -1/(\theta_p(1 - \theta_p)) < 0$ on $(0, 1)$ with $h_{\mathrm{bin}}(0^+) = h_{\mathrm{bin}}(1^-) = 0$ and unique maximum $h_{\mathrm{bin}}(1/2) = \ln 2$, we obtain $0 < h_{\mathrm{bin}}(1/p) \le \ln 2$ and hence $p/(p - 1)^{1 - 1/p} = \exp(h_{\mathrm{bin}}(1/p)) \in (1, 2]$, with equality to $2$ if and only if $p = 2$. Applying \eqref{eq:C-ge-1-over-n} proves \eqref{eq:lp-lower}.
 
-For (d), embedding $T_1(M) \oplus 0$ into $\ell_2^d$ gives $C_{\mathrm{Hilb}}(d) = 2$ for every $d \ge 2$, and embedding $(\mathcal{E}, T_t) \oplus_{\infty} (\C^{d-2}, 0)$ gives $C_{\mathrm{Ban}}(d) = e$ for every $d \ge 2$ (noting that $M(T_t \oplus 0) = \max(e^t, 1) = e^t$ and $\norm{(T_t \oplus 0)^j} = \norm{T_t^j}$). Combined with part (a) and Theorems~\ref{thm:hilbert-sum} and \ref{thm:banach-e}, this proves \eqref{eq:dim-hierarchy}.
+For (d), embedding $T_1(M) \oplus 0$ into $\ell_2^d$ gives $C_{\mathrm{Hilb}}(d) = 2$ for every $d \ge 2$, and embedding $(\mathcal{E}, N_t) \oplus_{\infty} (\C^{d-2}, 0)$ gives $C_{\mathrm{Ban}}(d) = e$ for every $d \ge 2$ (noting that $M(N_t \oplus 0) = \max(e^t, 1) = e^t$ and $\norm{(N_t \oplus 0)^j} = \norm{N_t^j}$). Combined with part (a) and Theorems~\ref{thm:hilbert-sum} and \ref{thm:banach-e}, this proves \eqref{eq:dim-hierarchy}.
 \end{proof}
 
 \begin{remark}[Open problems on Banach-space large-$M$ asymptotics and $\ell_1$/$\ell_\infty$ spaces]\label{rem:open}
@@ -811,10 +815,10 @@ Our verification architecture consists of five layers (with Layers 1 through 4 e
   \item \emph{Check 1:} Exact Parseval multiplier vanishing and peak identity \eqref{eq:coeff-factor} to \eqref{eq:peak-term} across $30$ rational $(M, k)$ pairs and finite geometric sums.
   \item \emph{Check 2:} Exact bidiagonal sum-of-squares factorization \eqref{eq:Tk-sos} and null-vector annihilation in the rational congruent basis $S Q_k S$ across $36$ rational $(M, k)$ pairs.
   \item \emph{Check 3:} Exact reciprocal binomial telescoping \eqref{eq:telescoping} across $180$ triples $(m, A, B)$.
-  \item \emph{Check 4:} Every exact rational inequality in Regime~1 (Proposition~\ref{prop:regime1}), certifying overlap $e^{3/50} > 53/50$, $4 e_{\mathrm{hi}}^4 < 243$, and strict margin $> 0.015930$ at $t = 3/50$ under $e < e_{\mathrm{hi}}$ (consistent with the hand bound $> 0.015918$ under $e < 27183/10000$).
+  \item \emph{Check 4:} Every exact rational inequality in Regime~1 (Proposition~\ref{prop:regime1}), certifying overlap $e^{3/50} > 53/50$, $4 e_{\mathrm{hi}}^4 < 243$, and strict margin $> 0.015929$ at $t = 3/50$ under $e < e_{\mathrm{hi}}$ (consistent with the hand bound $> 0.015918$ under $e < 27183/10000$).
   \item \emph{Check 5:} Regime~2 exact rational interval certification (Proposition~\ref{prop:regime2}) across the $253$ contiguous rational subintervals specified by the $21$ uniform blocks in Table~\ref{tab:regime2-blocks}, confirming exact leaf-for-leaf agreement and SHA-256 integrity against \nolinkurl{verify/regime2_certificate.json} (digest given in Proposition~\ref{prop:regime2} and Appendix~\ref{app:regime2}) with minimum normalized margin $> 2.29 \times 10^{-4}$.
-  \item \emph{Check 6:} Regime~3 exact rational certification of \eqref{eq:U-large-8} at $M = 8$, explicitly checking $\abs{4/11} < 1$ for the $\operatorname{artanh}$ series, $2 \cdot 21^{19} > 5 \cdot 20^{19}$, and $U_{\mathrm{large}}(8) < 2.647501 < e_{\mathrm{lo}}$ with margin $> 0.07078$.
-  \item \emph{Check 7:} Exact rational separation on $\mathcal{E}$ certifying $\sum \norm{T_t^j}/(M(M - 1)) > 2.714207 > 2$ at $t = 10^{-3}$ and $> 2.718241$ at $t = 10^{-5}$.
+  \item \emph{Check 6:} Regime~3 exact rational certification of \eqref{eq:U-large-8} at $M = 8$, explicitly checking $\abs{4/11} < 1$ for the $\operatorname{artanh}$ series, $2 \cdot 21^{19} > 5 \cdot 20^{19}$, and $U_{\mathrm{large}}(8) < 2.6476 < e_{\mathrm{lo}}$ with margin $> 0.0707$.
+  \item \emph{Check 7:} Exact rational separation on $\mathcal{E}$ certifying $\sum \norm{N_t^j}/(M(M - 1)) > 2.714207 > 2$ at $t = 10^{-3}$ and $> 2.718241$ at $t = 10^{-5}$.
   \end{itemize}
 \item \textbf{55-digit arbitrary-precision cross-check} (\texttt{verify/hp\_check.py}, \texttt{mpmath} at 55 decimal digits): verifies $\sigma_{\min}(I - T_k(M)) = M^{-1}$ and $\norm{T_k(M)^k}_2$ to $45+$ digits, verifies $G(2) = 2 + \pi$ to $48+$ digits, computes $C_* = 2.27457147445801292008879169850646067923229609610\ldots$ to $45+$ digits, confirms convergence $G(M)/(M(M - 1)) \to C_*$ at $M = 500$ and $M = 5000$, and confirms the near-$1^+$ slope $-e(3 - e)/2$.
 \item \textbf{Adversarial test suite} (\texttt{tests/test\_verification.py}, executed under \texttt{pytest -W error}): enforces the AST $(0, 0, 0)$ gate, runs all exact-$\Q$ and 55-digit checks, stress-tests Theorems~\ref{thm:hilbert-power} and \ref{thm:hilbert-sum} on $150$ randomized complex non-normal matrices, and verifies five adversarial negative controls (upward weight perturbation of $T_k(M)$, falsification of any $C_{\mathrm{Hilb}} < 2$, falsification of any $C_{\mathrm{Ban}} < e$, falsification of any Hilbert sum bound below $M^2 - 1$, and failure when $\sigma(T) \subset \D$ is dropped).
@@ -841,7 +845,7 @@ Binomial \& Optimal $m^*$ (4) &
 \texttt{natChoose\_one}, \texttt{natChoose\_absorption}, \texttt{telescoping\_binomial\_step}, \texttt{optimal\_m\_criterion} \\
 \addlinespace[3pt]
 Regimes 1, 3 \& $\mathcal{E}$ (6) &
-\texttt{regime3\_tail\_ratio\_bound} ($2 \cdot 21^{19} > 5 \cdot 20^{19}$), \texttt{regime3\_ratio\_lt\_half} ($16/35 < 1/2$), \texttt{regime1\_r3\_lt\_e} ($4 e_{\mathrm{hi}}^4 < 243$), \texttt{regime1\_overlap\_106} ($e^{3/50} > 53/50$), \texttt{regime1\_master\_margin}, \texttt{banach\_strictly\_exceeds\_hilbert} (0 axioms) \\
+\texttt{regime3\_tail\_ratio\_bound} ($5 \cdot 20^{19} < 2 \cdot 21^{19}$), \texttt{regime3\_ratio\_lt\_half} ($16 \cdot 2 < 35$), \texttt{regime1\_r3\_lt\_e} ($4 \cdot 27183^4 < 243 \cdot 10000^4$), \texttt{regime1\_overlap\_106} (cleared-denominator degree-$3$ Taylor partial sum at $3/50$ exceeding $53/50$), \texttt{regime1\_master\_margin} ($3(9 \cdot 27183 + 380000) < 750(30000 - 27183)$), \texttt{banach\_strictly\_exceeds\_hilbert} (cleared-denominator $26 \cdot 101006 \cdot 1006 \cdot 100 < 10 \cdot 2718 \cdot 100000 \cdot 10000$; all 6 use 0 axioms) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -849,13 +853,13 @@ Regimes 1, 3 \& $\mathcal{E}$ (6) &
 \appendix
 \section{Complete Exact Rational Certificate for Regime 2}\label{app:regime2}
 
-Table~\ref{tab:regime2-blocks} gives the complete, self-contained specification of all $253$ contiguous exact rational subintervals $[\ell_i, r_i]$ certifying Proposition~\ref{prop:regime2} on $[53/50, 8]$. Each row $b \in \{1, \ldots, 21\}$ specifies a uniform arithmetic progression of $n_b$ subintervals
+Table~\ref{tab:regime2-blocks} gives the complete, self-contained specification of all $253$ contiguous exact rational subintervals $[\ell_i, u_i]$ certifying Proposition~\ref{prop:regime2} on $[53/50, 8]$. Each row $b \in \{1, \ldots, 21\}$ specifies a uniform arithmetic progression of $n_b$ subintervals
 \[
-\bigl[L_b + (j - 1) h_b,\; L_b + j h_b\bigr], \qquad j = 1, \ldots, n_b, \qquad L_b + n_b h_b = R_b,
+\bigl[L_b + (j - 1) h_b,\; L_b + j h_b\bigr], \qquad j = 1, \ldots, n_b, \qquad L_b + n_b h_b = U_b,
 \]
-with common exact parameters $(K_b, m_{\mathrm{tail}, b})$ used in \eqref{eq:G-upper-Q} and \eqref{eq:cert-step}. Summing the counts yields $\sum_{b=1}^{21} n_b = 253$, and the consecutive block endpoints telescope contiguously from $L_1 = 53/50$ to $R_{21} = 8$. The rightmost column reports a conservative lower bound on the minimum normalized margin
+with common exact parameters $(K_b, m_{\mathrm{tail}, b})$ used in \eqref{eq:G-upper-Q} and \eqref{eq:cert-step}. Summing the counts yields $\sum_{b=1}^{21} n_b = 253$, and the consecutive block endpoints telescope contiguously from $L_1 = 53/50$ to $U_{21} = 8$. The rightmost column reports a conservative lower bound on the minimum normalized margin
 \[
-\mu_b := \min_{1 \le j \le n_b} \frac{e_{\mathrm{lo}}\, \ell_{b, j}(\ell_{b, j} - 1) - G_{\mathrm{upper}}(r_{b, j}; K_b, m_{\mathrm{tail}, b})}{\ell_{b, j}(\ell_{b, j} - 1)} > 0
+\mu_b := \min_{1 \le j \le n_b} \frac{e_{\mathrm{lo}}\, \ell_{b, j}(\ell_{b, j} - 1) - G_{\mathrm{upper}}(u_{b, j}; K_b, m_{\mathrm{tail}, b})}{\ell_{b, j}(\ell_{b, j} - 1)} > 0
 \]
 across all $n_b$ subintervals in block $b$. The expanded $253$-interval JSON certificate \nolinkurl{verify/regime2_certificate.json} has SHA-256 digest
 \begin{center}
@@ -870,7 +874,7 @@ and is cross-checked leaf-for-leaf against the live deterministic bisection in C
 \label{tab:regime2-blocks}
 \begin{tabular}{@{}rcccrcc@{}}
 \toprule
-Block $b$ & Interval $[L_b, R_b]$ & Count $n_b$ & Step $h_b$ & $K_b$ & $m_{\mathrm{tail}, b}$ & Verified $\min$ margin $\mu_b$ \\
+Block $b$ & Interval $[L_b, U_b]$ & Count $n_b$ & Step $h_b$ & $K_b$ & $m_{\mathrm{tail}, b}$ & Verified $\min$ margin $\mu_b$ \\
 \midrule
 1 & $\bigl[53/50,\,857/800\bigr]$ & 36 & $1/3200$ & 44 & 30 & $> 7.46 \times 10^{-3}$ \\
 2 & $\bigl[857/800,\,11/10\bigr]$ & 46 & $1/1600$ & 44 & 30 & $> 2.29 \times 10^{-4}$ \\
