@@ -448,11 +448,12 @@ theorem regime1_master_margin :
     3 * (9 * 27183 + 380000) < 750 * (30000 - 27183) := by
   decide
 
-/-- Strict Hilbert-vs-Banach separation certificate on 2D space P_1 at t = 1/100:
-    With e > 2718/1000 and exp(1/100) < 101006/100000:
-    (e_lo * t) / (M_hi * (M_hi - 1)) > 26/10 > 2 = C_Hilb. -/
+/-- Strict Hilbert-vs-Banach separation certificate on 2D space E at r = 1/100:
+    With e > 2718/1000 and exp(1/100) < 101006/100000 (so exp(1/100) - 1 < 1006/100000):
+    (e_lo * r) / (M_hi * (M_hi - 1)) = (2718 * 10^5) / (101006 * 1006) > 26/10 > 2 = C_Hilb
+    <=> 26 * 101006 * 1006 < 10 * 2718 * 100000. -/
 theorem banach_strictly_exceeds_hilbert :
-    26 * 101006 * 1006 * 100 < 10 * 2718 * 100000 * 10000 := by
+    26 * 101006 * 1006 < 10 * 2718 * 100000 := by
   decide
 
 end NevanlinnaConstants
