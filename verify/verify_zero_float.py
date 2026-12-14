@@ -10,6 +10,9 @@ All arithmetic is exact rational arithmetic over Q using fractions.Fraction and 
 """
 
 from fractions import Fraction
+import hashlib
+import json
+import pathlib
 
 
 def int_factorial(n):
@@ -314,7 +317,7 @@ def check_5_regime2_middle_interval():
         Fraction(8, 1),
     ]
     intervals = [(pts[i], pts[i + 1]) for i in range(len(pts) - 1)]
-    verified = 0
+    leaves = []
     min_rel_margin = Fraction(100)
     while intervals:
         a, b = intervals.pop()
@@ -325,16 +328,44 @@ def check_5_regime2_middle_interval():
         U = G_upper_Q(b, K=K, m_tail=m_tail)
         rhs = e_lo * a * (a - Fraction(1))
         if U < rhs:
-            verified += 1
             rel = (rhs - U) / (a * (a - Fraction(1)))
             if rel < min_rel_margin:
                 min_rel_margin = rel
+            leaves.append((a, b, K, m_tail))
         else:
             mid = (a + b) / Fraction(2)
             assert mid > a and mid < b
             intervals.append((mid, b))
             intervals.append((a, mid))
-    assert verified > 0 and min_rel_margin > Fraction(0)
+    leaves.sort(key=lambda item: item[0])
+    verified = len(leaves)
+    assert verified == 253 and min_rel_margin > Fraction(0)
+    # Contiguity check
+    assert leaves[0][0] == Fraction(53, 50) and leaves[-1][1] == Fraction(8, 1)
+    for idx in range(verified - 1):
+        assert leaves[idx][1] == leaves[idx + 1][0]
+    # Cross-check against archived regime2_certificate.json (21 uniform blocks -> 253 intervals)
+    cert_path = pathlib.Path(__file__).resolve().parent / "regime2_certificate.json"
+    cert_bytes = cert_path.read_bytes()
+    expected_sha = "44508a2c05aa7f61babbc319d92c4fff02a0335acdd5b5f97c5df54d5bab6b74"
+    assert hashlib.sha256(cert_bytes).hexdigest() == expected_sha
+    doc = json.loads(cert_bytes.decode("utf-8"))
+    assert doc["total_intervals"] == 253 and doc["total_uniform_blocks"] == 21
+    expanded = []
+    for bl in doc["blocks"]:
+        l_pt = Fraction(bl["left"][0], bl["left"][1])
+        r_pt = Fraction(bl["right"][0], bl["right"][1])
+        step = Fraction(bl["step"][0], bl["step"][1])
+        cnt = bl["count"]
+        assert l_pt + cnt * step == r_pt
+        for j in range(cnt):
+            expanded.append((l_pt + j * step, l_pt + (j + 1) * step, bl["K"], bl["m_tail"]))
+    assert expanded == leaves
+    json_ivs = [
+        (Fraction(it["left"][0], it["left"][1]), Fraction(it["right"][0], it["right"][1]), it["K"], it["m_tail"])
+        for it in doc["intervals"]
+    ]
+    assert json_ivs == leaves
     return verified, min_rel_margin
 
 
@@ -422,7 +453,7 @@ def main():
     print("CHECK 4 (Regime 1 small-M analytic margin at t=3/50): PASS, margin >", int(m1 * 1000000), "/ 10^6")
     print("CHECK 5 (Regime 2 exact-Q cover of [106/100, 8]): PASS,", n_iv, "intervals, min_margin >", int(m2 * 1000000), "/ 10^6")
     print("CHECK 6 (Regime 3 exact-Q U_large(8) < e): PASS, U_large(8) <", int(u8 * 1000000) + 1, "/ 10^6, margin >", int(m3 * 1000000), "/ 10^6")
-    print("CHECK 7 (2D Banach P_1 separation): PASS, t=10^-3 >", int(r1 * 1000000), "/ 10^6, t=10^-5 >", int(r2 * 1000000), "/ 10^6")
+    print("CHECK 7 (2D Banach E separation): PASS, t=10^-3 >", int(r1 * 1000000), "/ 10^6, t=10^-5 >", int(r2 * 1000000), "/ 10^6")
     print("ALL_ZERO_FLOAT_CHECKS_PASS")
 
 
